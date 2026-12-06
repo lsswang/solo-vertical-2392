@@ -1,0 +1,317 @@
+{
+  "release_registry": [
+    {
+      "release_id": "REL-B600101-V1",
+      "batch_id": "B-AUD-600101",
+      "brand": "600101.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 34800,
+      "title": "窗口一牌号 600101 分场成交覆盖发布（V1/V2 同锁 LK-AW1）",
+      "scope_categories": [
+        "CAT-EVT-SPLIT"
+      ],
+      "scope_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W1-SPLIT"
+      ],
+      "sample_ids": [
+        "SMP-W1-SPLIT-F-0001",
+        "SMP-W1-SPLIT-F-0002"
+      ],
+      "rationale": "两张分场成交 F-0001/F-0002 均回溯 LK-AW1→B-AUD-600101，链完整、审计零违规。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "09:40:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-B600102-R-V1",
+      "batch_id": "B-AUD-600102-R",
+      "brand": "600102.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 36900,
+      "title": "窗口二复办线批次 B-AUD-600102-R 扰动后覆盖发布",
+      "scope_categories": [
+        "CAT-EVT-DISRUPT"
+      ],
+      "scope_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W2-DISRUPT"
+      ],
+      "sample_ids": [
+        "SMP-W2-DISRUPT-F-0001",
+        "SMP-W2-DISRUPT-F-0002"
+      ],
+      "rationale": "撤 V2 买盘后首跑成 3 释放 3，复办复用同锁成交 3，目标 6/6。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "10:15:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-B600102-Q-V1",
+      "batch_id": "B-AUD-600102-Q",
+      "brand": "600102.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 36900,
+      "title": "窗口二排队线批次 B-AUD-600102-Q 挂单补撮合覆盖发布",
+      "scope_categories": [
+        "CAT-EVT-DISRUPT"
+      ],
+      "scope_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W2-DISRUPT"
+      ],
+      "sample_ids": [
+        "SMP-W2-DISRUPT-F-0003"
+      ],
+      "rationale": "DAY 排队单 10:07 零成交保留顺位，10:12 合格买盘补成 1，终点余 1 手未回已留痕。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "10:15:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-600103-OLD-V1",
+      "batch_id": "B-AUD-600103-OLD",
+      "brand": "600103.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 37800,
+      "title": "牌号 600103 旧共用批覆盖发布（NAME-ALPHA 与 NAME-BETA 同批别名）",
+      "scope_categories": [
+        "CAT-EVT-SOURCE"
+      ],
+      "scope_groups": [
+        "RG-BEN-A",
+        "RG-BEN-B",
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W3-OLD-SHARED"
+      ],
+      "sample_ids": [
+        "SMP-W3-OLD-SHARED-F-0001",
+        "SMP-W3-OLD-SHARED-F-0002"
+      ],
+      "rationale": "经 10:20 第二网名后续成交回溯核验：NAME-ALPHA/NAME-BETA 的成交分别落在 LK-AW3-A/LK-AW3-B，但两把锁同属 B-AUD-600103-OLD（批次确认 3→5）；两个网名不构成两个独立来源，发布范围按一个共用批计。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "10:30:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-600103-NEW-V1",
+      "batch_id": "B-AUD-600103-NEW",
+      "brand": "600103.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 53760,
+      "title": "牌号 600103 晚来真第二批覆盖发布（仅末班 W3-NEW-SECOND 臂）",
+      "scope_categories": [
+        "CAT-EVT-SOURCE"
+      ],
+      "scope_groups": [
+        "RG-BEN-B",
+        "RG-AUDIT-OK",
+        "RG-REVIEW"
+      ],
+      "case_ids": [
+        "W3-NEW-SECOND"
+      ],
+      "sample_ids": [
+        "SMP-W3-NEW-SECOND-F-0002",
+        "SMP-W3-NEW-SECOND-F-0003"
+      ],
+      "rationale": "L-AUD-2/L-NEW-B 于 14:50 才确认 B-AUD-600103-NEW 3 手，14:55 末班分 V1(2)/V2(1) 成交；此前 10:00、13:30 两次运行均 NO_LOCK，证明该批为真正独立且只赶上末班。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "14:56:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-600103-BETA-INDEP-CLAIM",
+      "batch_id": "B-AUD-600103-OLD",
+      "brand": "600103.SH",
+      "version": "claim-x",
+      "status": "REJECTED",
+      "effective_from_ts": 37860,
+      "title": "名义发布请求：把 W3-OLD 臂 NAME-BETA 当作独立第二批 BETA-SRC",
+      "scope_categories": [
+        "CAT-EVT-SOURCE"
+      ],
+      "scope_groups": [
+        "RG-BEN-B"
+      ],
+      "case_ids": [
+        "W3-OLD-SHARED"
+      ],
+      "sample_ids": [
+        "SMP-W3-OLD-SHARED-F-0002"
+      ],
+      "rationale": "链上证据相反：NAME-BETA 的后续成交 SMP-W3-OLD-SHARED-F-0002 → LK-AW3-B → C-AW3-BETA → 别名 L-AUD-B → 批次 B-AUD-600103-OLD，与 NAME-ALPHA 共批；且 14:50 的 B-AUD-600103-NEW-CLAIM 仅有报价、确认量 0。请求驳回，不产生独立批次覆盖。",
+      "effective_to_ts": null,
+      "linked_anomaly": "ANM-001",
+      "effective_from_clock": "10:31:00",
+      "effective_to_clock": null
+    }
+  ],
+  "business_query": {
+    "query_clock": "15:00:00",
+    "brand": "600103.SH",
+    "effective_releases_for_brand": [
+      {
+        "release_id": "REL-600103-OLD-V1",
+        "batch_id": "B-AUD-600103-OLD",
+        "brand": "600103.SH",
+        "version": "v1",
+        "status": "EFFECTIVE",
+        "effective_from_ts": 37800,
+        "title": "牌号 600103 旧共用批覆盖发布（NAME-ALPHA 与 NAME-BETA 同批别名）",
+        "scope_categories": [
+          "CAT-EVT-SOURCE"
+        ],
+        "scope_groups": [
+          "RG-BEN-A",
+          "RG-BEN-B",
+          "RG-AUDIT-OK"
+        ],
+        "case_ids": [
+          "W3-OLD-SHARED"
+        ],
+        "sample_ids": [
+          "SMP-W3-OLD-SHARED-F-0001",
+          "SMP-W3-OLD-SHARED-F-0002"
+        ],
+        "rationale": "经 10:20 第二网名后续成交回溯核验：NAME-ALPHA/NAME-BETA 的成交分别落在 LK-AW3-A/LK-AW3-B，但两把锁同属 B-AUD-600103-OLD（批次确认 3→5）；两个网名不构成两个独立来源，发布范围按一个共用批计。",
+        "effective_to_ts": null,
+        "linked_anomaly": null,
+        "effective_from_clock": "10:30:00",
+        "effective_to_clock": null
+      },
+      {
+        "release_id": "REL-600103-NEW-V1",
+        "batch_id": "B-AUD-600103-NEW",
+        "brand": "600103.SH",
+        "version": "v1",
+        "status": "EFFECTIVE",
+        "effective_from_ts": 53760,
+        "title": "牌号 600103 晚来真第二批覆盖发布（仅末班 W3-NEW-SECOND 臂）",
+        "scope_categories": [
+          "CAT-EVT-SOURCE"
+        ],
+        "scope_groups": [
+          "RG-BEN-B",
+          "RG-AUDIT-OK",
+          "RG-REVIEW"
+        ],
+        "case_ids": [
+          "W3-NEW-SECOND"
+        ],
+        "sample_ids": [
+          "SMP-W3-NEW-SECOND-F-0002",
+          "SMP-W3-NEW-SECOND-F-0003"
+        ],
+        "rationale": "L-AUD-2/L-NEW-B 于 14:50 才确认 B-AUD-600103-NEW 3 手，14:55 末班分 V1(2)/V2(1) 成交；此前 10:00、13:30 两次运行均 NO_LOCK，证明该批为真正独立且只赶上末班。",
+        "effective_to_ts": null,
+        "linked_anomaly": null,
+        "effective_from_clock": "14:56:00",
+        "effective_to_clock": null
+      }
+    ],
+    "name_resolution": [
+      {
+        "arm": "W3-OLD-SHARED",
+        "source_name": "NAME-ALPHA",
+        "resolved_batch": "B-AUD-600103-OLD",
+        "effective_release": "REL-600103-OLD-V1",
+        "is_independent_source": false
+      },
+      {
+        "arm": "W3-OLD-SHARED",
+        "source_name": "NAME-BETA",
+        "resolved_batch": "B-AUD-600103-OLD",
+        "effective_release": "REL-600103-OLD-V1",
+        "is_independent_source": false,
+        "key_fill": "SMP-W3-OLD-SHARED-F-0002 @10:20 V1 2手"
+      },
+      {
+        "arm": "W3-NEW-SECOND",
+        "source_name": "NAME-ALPHA",
+        "resolved_batch": "B-AUD-600103-OLD",
+        "effective_release": "REL-600103-OLD-V1",
+        "is_independent_source": false
+      },
+      {
+        "arm": "W3-NEW-SECOND",
+        "source_name": "NAME-BETA",
+        "resolved_batch": "B-AUD-600103-NEW",
+        "effective_release": "REL-600103-NEW-V1",
+        "is_independent_source": true,
+        "key_fill": "SMP-W3-NEW-SECOND-F-0002/F-0003 @14:55 末班 V1 2+V2 1"
+      }
+    ],
+    "rejected_or_ineffective_claims": [
+      {
+        "release_id": "REL-600103-BETA-INDEP-CLAIM",
+        "batch_id": "B-AUD-600103-OLD",
+        "brand": "600103.SH",
+        "version": "claim-x",
+        "status": "REJECTED",
+        "effective_from_ts": 37860,
+        "title": "名义发布请求：把 W3-OLD 臂 NAME-BETA 当作独立第二批 BETA-SRC",
+        "scope_categories": [
+          "CAT-EVT-SOURCE"
+        ],
+        "scope_groups": [
+          "RG-BEN-B"
+        ],
+        "case_ids": [
+          "W3-OLD-SHARED"
+        ],
+        "sample_ids": [
+          "SMP-W3-OLD-SHARED-F-0002"
+        ],
+        "rationale": "链上证据相反：NAME-BETA 的后续成交 SMP-W3-OLD-SHARED-F-0002 → LK-AW3-B → C-AW3-BETA → 别名 L-AUD-B → 批次 B-AUD-600103-OLD，与 NAME-ALPHA 共批；且 14:50 的 B-AUD-600103-NEW-CLAIM 仅有报价、确认量 0。请求驳回，不产生独立批次覆盖。",
+        "effective_to_ts": null,
+        "linked_anomaly": "ANM-001",
+        "effective_from_clock": "10:31:00",
+        "effective_to_clock": null
+      }
+    ],
+    "must_register_unmet": [
+      {
+        "anomaly_id": "ANM-001",
+        "kind": "SOURCE_INDEPENDENCE_CLAIM_UNMET",
+        "severity": "MUST_REGISTER_UNMET",
+        "registered": true,
+        "title": "W3 旧批臂「两个网名=两个独立来源」覆盖声称未达，须登记",
+        "message": "稽核类别 CAT-EVT-SOURCE 在 W3-OLD-SHARED 臂的名义目标「2 个独立批次来源」按履约链核验未达：NAME-ALPHA 与 NAME-BETA 两处成交同指 B-AUD-600103-OLD；10:20 第二网名后续成交 2 手（SMP-W3-OLD-SHARED-F-0002）只来自旧批。有效覆盖由名义 2 源缩窄为 1 共用批；该笔异常按规程登记未达，并由 W3-NEW-SECOND 真第二批末班回放补对照证据。",
+        "category_id": "CAT-EVT-SOURCE",
+        "group_id": "RG-AUDIT-OK",
+        "evidence_refs": [
+          "SMP-W3-OLD-SHARED-F-0001",
+          "SMP-W3-OLD-SHARED-F-0002",
+          "SMP-W3-OLD-SHARED-O-0001",
+          "SMP-W3-OLD-SHARED-O-0003",
+          "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+          "LK-AW3-A",
+          "LK-AW3-B",
+          "B-AUD-600103-OLD"
+        ],
+        "ref_release": "REL-600103-BETA-INDEP-CLAIM",
+        "status": "REGISTERED_OPEN"
+      }
+    ],
+    "answer": "教研业务查询结论：牌号 600103 在当天 15:00 生效的批次覆盖发布有两项——REL-600103-OLD-V1（旧共用批，两个网名均为其别名）与 REL-600103-NEW-V1（晚来真第二批，仅末班臂）；把 W3-OLD 臂 NAME-BETA 当作独立第二批的发布请求 REL-600103-BETA-INDEP-CLAIM 已驳回、不生效；须登记未达的异常是 ANM-001（共源名义独立覆盖未达）。"
+  }
+}

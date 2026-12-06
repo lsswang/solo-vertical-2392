@@ -1,0 +1,227 @@
+{
+  "case_id": "W2-DISRUPT",
+  "window_id": "W2",
+  "arm": "main",
+  "title": "窗口二·市场事件扰动（撤买盘/释放/复办/排队顺位）",
+  "policy": "segmented",
+  "source_names": {
+    "L-AW2-A": "NAME-W2-A",
+    "L-AW2-B": "NAME-W2-B"
+  },
+  "replay_command": "python3 run_audit.py replay --case W2-DISRUPT",
+  "events": [
+    {
+      "ts": 32700,
+      "type": "REGISTER_TARGET",
+      "eid": "AW2-TR",
+      "payload": {
+        "target_id": "T-AW2-RERUN",
+        "client_id": "RG-AUDIT-OK",
+        "symbol": "600102.SH",
+        "desired_lots": 6,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 1,
+        "name": "窗口二·复办线：撤场所买盘后释放并复用同一锁段"
+      }
+    },
+    {
+      "ts": 32760,
+      "type": "REGISTER_TARGET",
+      "eid": "AW2-TQ",
+      "payload": {
+        "target_id": "T-AW2-QUEUE",
+        "client_id": "RG-AUDIT-OK",
+        "symbol": "600102.SH",
+        "desired_lots": 2,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "DAY",
+        "venues": [
+          "V2"
+        ],
+        "priority": 2,
+        "name": "窗口二·排队线：DAY 挂单先不成交、保留顺位，买盘到达后补撮合"
+      }
+    },
+    {
+      "ts": 34800,
+      "type": "QUOTE",
+      "eid": "AW2-QR",
+      "payload": {
+        "commitment_id": "C-AW2-R",
+        "lender_id": "L-AW2",
+        "alias_id": "L-AW2-A",
+        "batch_id": "B-AUD-600102-R",
+        "symbol": "600102.SH",
+        "client_id": "RG-AUDIT-OK",
+        "ref_lots": 6,
+        "valid_until": 54000
+      }
+    },
+    {
+      "ts": 34860,
+      "type": "QUOTE",
+      "eid": "AW2-QQ",
+      "payload": {
+        "commitment_id": "C-AW2-Q",
+        "lender_id": "L-AW2",
+        "alias_id": "L-AW2-B",
+        "batch_id": "B-AUD-600102-Q",
+        "symbol": "600102.SH",
+        "client_id": "RG-AUDIT-OK",
+        "ref_lots": 2,
+        "valid_until": 54000
+      }
+    },
+    {
+      "ts": 35400,
+      "type": "CONFIRM",
+      "eid": "AW2-CR",
+      "payload": {
+        "lock_id": "LK-AW2-R",
+        "commitment_id": "C-AW2-R",
+        "confirm_id": "CF-AW2-R",
+        "lender_id": "L-AW2",
+        "alias_id": "L-AW2-A",
+        "batch_id": "B-AUD-600102-R",
+        "symbol": "600102.SH",
+        "client_id": "RG-AUDIT-OK",
+        "lots": 6,
+        "valid_until": 54000,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 35460,
+      "type": "CONFIRM",
+      "eid": "AW2-CQ",
+      "payload": {
+        "lock_id": "LK-AW2-Q",
+        "commitment_id": "C-AW2-Q",
+        "confirm_id": "CF-AW2-Q",
+        "lender_id": "L-AW2",
+        "alias_id": "L-AW2-B",
+        "batch_id": "B-AUD-600102-Q",
+        "symbol": "600102.SH",
+        "client_id": "RG-AUDIT-OK",
+        "lots": 2,
+        "valid_until": 54000,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 35760,
+      "type": "BID_ADD",
+      "eid": "AW2-BRV1",
+      "payload": {
+        "bid_id": "B-AW2-R-V1",
+        "venue": "V1",
+        "symbol": "600102.SH",
+        "price_cents": 1000,
+        "lots": 3
+      }
+    },
+    {
+      "ts": 35820,
+      "type": "BID_ADD",
+      "eid": "AW2-BRV2",
+      "payload": {
+        "bid_id": "B-AW2-R-V2",
+        "venue": "V2",
+        "symbol": "600102.SH",
+        "price_cents": 1000,
+        "lots": 4
+      }
+    },
+    {
+      "ts": 36000,
+      "type": "BID_CANCEL",
+      "eid": "AW2-CANV2",
+      "payload": {
+        "bid_id": "B-AW2-R-V2",
+        "note": "扰动：只拿掉 V2 场所 4 手买盘"
+      }
+    },
+    {
+      "ts": 36060,
+      "type": "RUN_TARGET",
+      "eid": "AW2-RUN1",
+      "payload": {
+        "target_id": "T-AW2-RERUN",
+        "run_id": "AW2-RUN1",
+        "note": "首跑：V1 深度 3 手先成 3，余 3 手 IOC 未成交撤单并释放 LK-AW2-R"
+      }
+    },
+    {
+      "ts": 36240,
+      "type": "BID_ADD",
+      "eid": "AW2-BRV1N",
+      "payload": {
+        "bid_id": "B-AW2-R-V1-NEW",
+        "venue": "V1",
+        "symbol": "600102.SH",
+        "price_cents": 1000,
+        "lots": 4,
+        "note": "市场在 V1 补来 4 手合格买盘（复办只需补 3）"
+      }
+    },
+    {
+      "ts": 36300,
+      "type": "RUN_TARGET",
+      "eid": "AW2-RERUN",
+      "payload": {
+        "target_id": "T-AW2-RERUN",
+        "run_id": "AW2-RERUN-1",
+        "note": "对同一目标复办：复用释放回池的同一锁段成交 4"
+      }
+    },
+    {
+      "ts": 36360,
+      "type": "BID_ADD",
+      "eid": "AW2-BQLOW",
+      "payload": {
+        "bid_id": "B-AW2-Q-LOW",
+        "venue": "V2",
+        "symbol": "600102.SH",
+        "price_cents": 995,
+        "lots": 2,
+        "note": "买价 9.95 < 限价 10.00，不满足撮合条件"
+      }
+    },
+    {
+      "ts": 36420,
+      "type": "RUN_TARGET",
+      "eid": "AW2-QRUN",
+      "payload": {
+        "target_id": "T-AW2-QUEUE",
+        "run_id": "AW2-Q-RUN1",
+        "note": "DAY 单发出 2 手，簿上无合格买盘，0 成交挂单保留顺位"
+      }
+    },
+    {
+      "ts": 36720,
+      "type": "BID_ADD",
+      "eid": "AW2-BQOK",
+      "payload": {
+        "bid_id": "B-AW2-Q-OK",
+        "venue": "V2",
+        "symbol": "600102.SH",
+        "price_cents": 1000,
+        "lots": 1,
+        "note": "合格买盘到达，对排队中的 DAY 单补撮合 1 手，余 1 手仍未回"
+      }
+    },
+    {
+      "ts": 36900,
+      "type": "CLOSE",
+      "eid": "AW2-END",
+      "payload": {}
+    }
+  ]
+}

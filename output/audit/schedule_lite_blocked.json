@@ -1,0 +1,133 @@
+{
+  "route_id": "ROUTE-B-SHARED-SHORT-FIRST-LAST-NEW",
+  "group_id": "RG-AUDIT-LITE",
+  "group_admitted": false,
+  "feasible": false,
+  "violations": [
+    "研究组 RG-AUDIT-LITE 准入未通过，缺材料：练习盘样本调取审批、本地整段回放环境核验证明"
+  ],
+  "notes": [
+    "路线 B 交付逻辑：10:00 最早可用段 M2 先跑共用批最短回放锁定共源事实；W1/W2 依次填入午间 LUNCH 与 A2；14:45 末班 SEG-LAST 6 槽恰好容纳真第二批验证(3)与压力回放(3)。",
+    "固定承诺只降低可用槽（24→12），不改变任何覆盖计数。"
+  ],
+  "threshold_slots": 24,
+  "fixed_slots": 12,
+  "task_slots_placed": 12,
+  "task_slots_requested": 12,
+  "total_slots_placed": 24,
+  "segment_capacity": {
+    "SEG-M1": 4,
+    "SEG-M2": 4,
+    "SEG-LUNCH": 2,
+    "SEG-A1": 4,
+    "SEG-A2": 4,
+    "SEG-LAST": 6
+  },
+  "segment_used": {
+    "SEG-M1": 4,
+    "SEG-M2": 4,
+    "SEG-LUNCH": 2,
+    "SEG-A1": 4,
+    "SEG-A2": 4,
+    "SEG-LAST": 6
+  },
+  "fixed_commitments": [
+    {
+      "commitment_id": "FIX-HEAVY-A",
+      "owner_group": "RG-BEN-A",
+      "owner_name": "受益方甲",
+      "case_id": "HEAVY-A",
+      "cost_slots": 6,
+      "occupancy": {
+        "SEG-M1": 4,
+        "SEG-M2": 2
+      },
+      "window_clock": "09:00:00-11:30:00",
+      "legal_basis": "两家已有合法的沉重场段承诺：甲上午完整沉重运行已排定（真实回放 HEAVY-A），固定占用 M1 全段 4 槽与 M2 两槽。",
+      "is_fixed_fact": true,
+      "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+    },
+    {
+      "commitment_id": "FIX-HEAVY-B",
+      "owner_group": "RG-BEN-B",
+      "owner_name": "受益方乙",
+      "case_id": "HEAVY-B",
+      "cost_slots": 6,
+      "occupancy": {
+        "SEG-A1": 4,
+        "SEG-A2": 2
+      },
+      "window_clock": "13:00:00-14:45:00",
+      "legal_basis": "乙下午合法沉重场段承诺（真实回放 HEAVY-B），固定占用 A1 全段 4 槽与 A2 两槽。",
+      "is_fixed_fact": true,
+      "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+    }
+  ],
+  "entries": [
+    {
+      "task_id": "TASK-W3-NEW-LAST",
+      "title": "晚来真第二批·末班验证回放（W3-NEW-SECOND）",
+      "kind": "NEW_LATE",
+      "category_id": "CAT-EVT-SOURCE",
+      "case_id": "W3-NEW-SECOND",
+      "cost_slots": 3,
+      "segment_id": "SEG-LAST",
+      "segment_label": "末班验证场（晚来新批只赶得上这里）",
+      "scheduled_clock": "14:50:00",
+      "segment_start_clock": "14:45:00",
+      "segment_end_clock": "15:00:00"
+    },
+    {
+      "task_id": "TASK-STRESS",
+      "title": "真实样本压力回放（六案件基线两遍＋每案 3 遍重压）",
+      "kind": "STRESS",
+      "category_id": "CAT-EVT-STRESS",
+      "case_id": null,
+      "cost_slots": 3,
+      "segment_id": "SEG-LAST",
+      "segment_label": "末班验证场（晚来新批只赶得上这里）",
+      "scheduled_clock": "14:56:00",
+      "segment_start_clock": "14:45:00",
+      "segment_end_clock": "15:00:00"
+    },
+    {
+      "task_id": "TASK-W3-OLD-SHORT",
+      "title": "共用批最短回放：先锁定两名同批的履约事实（W3-OLD-SHARED）",
+      "kind": "SHARED_SHORT",
+      "category_id": "CAT-EVT-SOURCE",
+      "case_id": "W3-OLD-SHARED",
+      "cost_slots": 2,
+      "segment_id": "SEG-M2",
+      "segment_label": "上午沉重场段二（甲承诺尾段＋共用批最短回放）",
+      "scheduled_clock": "10:00:00",
+      "segment_start_clock": "10:00:00",
+      "segment_end_clock": "11:30:00"
+    },
+    {
+      "task_id": "TASK-W1-SPLIT",
+      "title": "窗口一分场成交溯源回放（W1-SPLIT）",
+      "kind": "SAMPLE_REPLAY",
+      "category_id": "CAT-EVT-SPLIT",
+      "case_id": "W1-SPLIT",
+      "cost_slots": 2,
+      "segment_id": "SEG-LUNCH",
+      "segment_label": "午间缓冲场",
+      "scheduled_clock": "11:35:00",
+      "segment_start_clock": "11:30:00",
+      "segment_end_clock": "13:00:00"
+    },
+    {
+      "task_id": "TASK-W2-QUEUE",
+      "title": "窗口二扰动与顺位回放（W2-DISRUPT）",
+      "kind": "SAMPLE_REPLAY",
+      "category_id": "CAT-EVT-DISRUPT",
+      "case_id": "W2-DISRUPT",
+      "cost_slots": 2,
+      "segment_id": "SEG-A2",
+      "segment_label": "午后沉重场段二（乙承诺尾段＋扰动回放）",
+      "scheduled_clock": "14:05:00",
+      "segment_start_clock": "14:00:00",
+      "segment_end_clock": "14:45:00"
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "case_id": "HEAVY-A",
+  "window_id": "HEAVY-A",
+  "arm": "heavy",
+  "title": "受益方甲·合法沉重场段承诺完整回放（固定事实）",
+  "policy": "segmented",
+  "source_names": {
+    "L-HA-A": "NAME-HA-A",
+    "L-HA-B": "NAME-HA-B"
+  },
+  "replay_command": "python3 run_audit.py replay --case HEAVY-A",
+  "events": [
+    {
+      "ts": 32400,
+      "type": "REGISTER_TARGET",
+      "eid": "HA-T1",
+      "payload": {
+        "target_id": "T-HA1",
+        "client_id": "RG-BEN-A",
+        "symbol": "600201.SH",
+        "desired_lots": 5,
+        "limit_cents": 1000,
+        "freeze_at": 32700,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 1,
+        "name": "受益方甲沉重场段·目标一 5 手"
+      }
+    },
+    {
+      "ts": 32460,
+      "type": "REGISTER_TARGET",
+      "eid": "HA-T2",
+      "payload": {
+        "target_id": "T-HA2",
+        "client_id": "RG-BEN-A",
+        "symbol": "600201.SH",
+        "desired_lots": 3,
+        "limit_cents": 1000,
+        "freeze_at": 32700,
+        "tif": "DAY",
+        "venues": [
+          "V1"
+        ],
+        "priority": 2,
+        "name": "受益方甲沉重场段·目标二 3 手（DAY 排队）"
+      }
+    },
+    {
+      "ts": 32700,
+      "type": "QUOTE",
+      "eid": "HA-Q",
+      "payload": {
+        "commitment_id": "C-HA",
+        "lender_id": "L-HEAVY-A",
+        "alias_id": "L-HA-A",
+        "batch_id": "B-HEAVY-A-600201",
+        "symbol": "600201.SH",
+        "client_id": "RG-BEN-A",
+        "ref_lots": 8,
+        "valid_until": 41400
+      }
+    },
+    {
+      "ts": 33000,
+      "type": "CONFIRM",
+      "eid": "HA-C1",
+      "payload": {
+        "lock_id": "LK-HA1",
+        "commitment_id": "C-HA",
+        "confirm_id": "CF-HA1",
+        "lender_id": "L-HEAVY-A",
+        "alias_id": "L-HA-A",
+        "batch_id": "B-HEAVY-A-600201",
+        "symbol": "600201.SH",
+        "client_id": "RG-BEN-A",
+        "lots": 5,
+        "valid_until": 41400,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 33120,
+      "type": "CONFIRM",
+      "eid": "HA-C2",
+      "payload": {
+        "lock_id": "LK-HA2",
+        "commitment_id": "C-HA",
+        "confirm_id": "CF-HA2",
+        "lender_id": "L-HEAVY-A",
+        "alias_id": "L-HA-B",
+        "batch_id": "B-HEAVY-A-600201",
+        "symbol": "600201.SH",
+        "client_id": "RG-BEN-A",
+        "lots": 3,
+        "valid_until": 41400,
+        "dispatch": false,
+        "note": "同一沉重承诺经第二别名追加确认，批次 5→8"
+      }
+    },
+    {
+      "ts": 33600,
+      "type": "BID_ADD",
+      "eid": "HA-BV11",
+      "payload": {
+        "bid_id": "B-HA-V1-1",
+        "venue": "V1",
+        "symbol": "600201.SH",
+        "price_cents": 1000,
+        "lots": 3
+      }
+    },
+    {
+      "ts": 33660,
+      "type": "BID_ADD",
+      "eid": "HA-BV21",
+      "payload": {
+        "bid_id": "B-HA-V2-1",
+        "venue": "V2",
+        "symbol": "600201.SH",
+        "price_cents": 1000,
+        "lots": 5
+      }
+    },
+    {
+      "ts": 34200,
+      "type": "RUN_TARGET",
+      "eid": "HA-R1",
+      "payload": {
+        "target_id": "T-HA1",
+        "run_id": "HA-RUN1",
+        "note": "目标一 5 手分 V1 成 3、V2 成 2"
+      }
+    },
+    {
+      "ts": 34800,
+      "type": "BID_ADD",
+      "eid": "HA-BV12",
+      "payload": {
+        "bid_id": "B-HA-V1-2",
+        "venue": "V1",
+        "symbol": "600201.SH",
+        "price_cents": 1000,
+        "lots": 2
+      }
+    },
+    {
+      "ts": 35100,
+      "type": "RUN_TARGET",
+      "eid": "HA-R2",
+      "payload": {
+        "target_id": "T-HA2",
+        "run_id": "HA-RUN2",
+        "note": "目标二 DAY 单 3 手先成 2、余 1 手排队"
+      }
+    },
+    {
+      "ts": 37800,
+      "type": "BID_ADD",
+      "eid": "HA-BV13",
+      "payload": {
+        "bid_id": "B-HA-V1-3",
+        "venue": "V1",
+        "symbol": "600201.SH",
+        "price_cents": 1000,
+        "lots": 1,
+        "note": "补来 1 手买盘，排队余单全部成交"
+      }
+    },
+    {
+      "ts": 41100,
+      "type": "CLOSE",
+      "eid": "HA-END",
+      "payload": {}
+    }
+  ]
+}

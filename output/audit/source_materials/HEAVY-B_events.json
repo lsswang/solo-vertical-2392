@@ -1,0 +1,176 @@
+{
+  "case_id": "HEAVY-B",
+  "window_id": "HEAVY-B",
+  "arm": "heavy",
+  "title": "受益方乙·合法沉重场段承诺完整回放（固定事实）",
+  "policy": "segmented",
+  "source_names": {
+    "L-HB-A": "NAME-HB-A",
+    "L-HB-B": "NAME-HB-B"
+  },
+  "replay_command": "python3 run_audit.py replay --case HEAVY-B",
+  "events": [
+    {
+      "ts": 46800,
+      "type": "REGISTER_TARGET",
+      "eid": "HB-T1",
+      "payload": {
+        "target_id": "T-HB1",
+        "client_id": "RG-BEN-B",
+        "symbol": "600202.SH",
+        "desired_lots": 4,
+        "limit_cents": 1000,
+        "freeze_at": 47100,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 1,
+        "name": "受益方乙沉重场段·目标一 4 手"
+      }
+    },
+    {
+      "ts": 46860,
+      "type": "REGISTER_TARGET",
+      "eid": "HB-T2",
+      "payload": {
+        "target_id": "T-HB2",
+        "client_id": "RG-BEN-B",
+        "symbol": "600202.SH",
+        "desired_lots": 2,
+        "limit_cents": 1000,
+        "freeze_at": 47100,
+        "tif": "DAY",
+        "venues": [
+          "V2"
+        ],
+        "priority": 2,
+        "name": "受益方乙沉重场段·目标二 2 手"
+      }
+    },
+    {
+      "ts": 47100,
+      "type": "QUOTE",
+      "eid": "HB-Q",
+      "payload": {
+        "commitment_id": "C-HB",
+        "lender_id": "L-HEAVY-B",
+        "alias_id": "L-HB-A",
+        "batch_id": "B-HEAVY-B-600202",
+        "symbol": "600202.SH",
+        "client_id": "RG-BEN-B",
+        "ref_lots": 6,
+        "valid_until": 53100
+      }
+    },
+    {
+      "ts": 47400,
+      "type": "CONFIRM",
+      "eid": "HB-C1",
+      "payload": {
+        "lock_id": "LK-HB1",
+        "commitment_id": "C-HB",
+        "confirm_id": "CF-HB1",
+        "lender_id": "L-HEAVY-B",
+        "alias_id": "L-HB-A",
+        "batch_id": "B-HEAVY-B-600202",
+        "symbol": "600202.SH",
+        "client_id": "RG-BEN-B",
+        "lots": 4,
+        "valid_until": 53100,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 47520,
+      "type": "CONFIRM",
+      "eid": "HB-C2",
+      "payload": {
+        "lock_id": "LK-HB2",
+        "commitment_id": "C-HB",
+        "confirm_id": "CF-HB2",
+        "lender_id": "L-HEAVY-B",
+        "alias_id": "L-HB-B",
+        "batch_id": "B-HEAVY-B-600202",
+        "symbol": "600202.SH",
+        "client_id": "RG-BEN-B",
+        "lots": 2,
+        "valid_until": 53100,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 48000,
+      "type": "BID_ADD",
+      "eid": "HB-BV21",
+      "payload": {
+        "bid_id": "B-HB-V2-1",
+        "venue": "V2",
+        "symbol": "600202.SH",
+        "price_cents": 1000,
+        "lots": 4
+      }
+    },
+    {
+      "ts": 48300,
+      "type": "RUN_TARGET",
+      "eid": "HB-R1",
+      "payload": {
+        "target_id": "T-HB1",
+        "run_id": "HB-RUN1",
+        "note": "目标一 4 手在 V2 全部成交"
+      }
+    },
+    {
+      "ts": 48600,
+      "type": "BID_ADD",
+      "eid": "HB-BV22",
+      "payload": {
+        "bid_id": "B-HB-V2-2",
+        "venue": "V2",
+        "symbol": "600202.SH",
+        "price_cents": 1000,
+        "lots": 2
+      }
+    },
+    {
+      "ts": 48900,
+      "type": "RUN_TARGET",
+      "eid": "HB-R2",
+      "payload": {
+        "target_id": "T-HB2",
+        "run_id": "HB-RUN2",
+        "note": "目标二 2 手在 V2 成交"
+      }
+    },
+    {
+      "ts": 51600,
+      "type": "BID_ADD",
+      "eid": "HB-BV1LOW",
+      "payload": {
+        "bid_id": "B-HB-V1-LOW",
+        "venue": "V1",
+        "symbol": "600202.SH",
+        "price_cents": 990,
+        "lots": 3,
+        "note": "低于限价买盘，不影响已达成目标"
+      }
+    },
+    {
+      "ts": 51900,
+      "type": "RUN_WAITING",
+      "eid": "HB-SCAN",
+      "payload": {
+        "label": "HB-LATE-SCAN",
+        "note": "收尾扫描：目标均达成，留 TARGET_DONE 顺位"
+      }
+    },
+    {
+      "ts": 53100,
+      "type": "CLOSE",
+      "eid": "HB-END",
+      "payload": {}
+    }
+  ]
+}

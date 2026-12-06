@@ -1,0 +1,86 @@
+{
+  "mode": "真实样本：每案件基线两遍状态摘要比对 + 每案 3 遍全新引擎压力重复",
+  "stress_repeats_per_case": 3,
+  "total_event_steps": 80,
+  "all_passed": true,
+  "cases": {
+    "W1-SPLIT": {
+      "title": "窗口一·正常分场成交（两处成交追同一原锁）",
+      "event_steps": 7,
+      "baseline_replay_digest_match": true,
+      "audit_problems": 0,
+      "stress_repeats": 3,
+      "repeat_all_digest_match": true,
+      "repeat_audit_problems": 0,
+      "elapsed_baseline_ms": 0.444,
+      "elapsed_repeats_ms": 0.552,
+      "fills": 2,
+      "filled_lots": 4
+    },
+    "W2-DISRUPT": {
+      "title": "窗口二·市场事件扰动（撤买盘/释放/复办/排队顺位）",
+      "event_steps": 16,
+      "baseline_replay_digest_match": true,
+      "audit_problems": 0,
+      "stress_repeats": 3,
+      "repeat_all_digest_match": true,
+      "repeat_audit_problems": 0,
+      "elapsed_baseline_ms": 0.37,
+      "elapsed_repeats_ms": 0.835,
+      "fills": 3,
+      "filled_lots": 7
+    },
+    "W3-OLD-SHARED": {
+      "title": "窗口三·共源网名旧批臂（两名同批，后续成交只来自旧批）",
+      "event_steps": 16,
+      "baseline_replay_digest_match": true,
+      "audit_problems": 0,
+      "stress_repeats": 3,
+      "repeat_all_digest_match": true,
+      "repeat_audit_problems": 0,
+      "elapsed_baseline_ms": 0.283,
+      "elapsed_repeats_ms": 0.784,
+      "fills": 2,
+      "filled_lots": 5
+    },
+    "W3-NEW-SECOND": {
+      "title": "窗口三·真第二批臂（晚来新批 14:50 确认，只赶末班）",
+      "event_steps": 17,
+      "baseline_replay_digest_match": true,
+      "audit_problems": 0,
+      "stress_repeats": 3,
+      "repeat_all_digest_match": true,
+      "repeat_audit_problems": 0,
+      "elapsed_baseline_ms": 0.22,
+      "elapsed_repeats_ms": 0.764,
+      "fills": 3,
+      "filled_lots": 6
+    },
+    "HEAVY-A": {
+      "title": "受益方甲·合法沉重场段承诺完整回放（固定事实）",
+      "event_steps": 12,
+      "baseline_replay_digest_match": true,
+      "audit_problems": 0,
+      "stress_repeats": 3,
+      "repeat_all_digest_match": true,
+      "repeat_audit_problems": 0,
+      "elapsed_baseline_ms": 0.222,
+      "elapsed_repeats_ms": 1.003,
+      "fills": 4,
+      "filled_lots": 8
+    },
+    "HEAVY-B": {
+      "title": "受益方乙·合法沉重场段承诺完整回放（固定事实）",
+      "event_steps": 12,
+      "baseline_replay_digest_match": true,
+      "audit_problems": 0,
+      "stress_repeats": 3,
+      "repeat_all_digest_match": true,
+      "repeat_audit_problems": 0,
+      "elapsed_baseline_ms": 0.219,
+      "elapsed_repeats_ms": 0.757,
+      "fills": 2,
+      "filled_lots": 6
+    }
+  }
+}

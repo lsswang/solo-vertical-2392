@@ -1,0 +1,237 @@
+{
+  "case_id": "W3-NEW-SECOND",
+  "window_id": "W3",
+  "arm": "true-second",
+  "title": "窗口三·真第二批臂（晚来新批 14:50 确认，只赶末班）",
+  "policy": "segmented",
+  "source_names": {
+    "L-AUD-A": "NAME-ALPHA",
+    "L-NEW-B": "NAME-BETA"
+  },
+  "replay_command": "python3 run_audit.py replay --case W3-NEW-SECOND",
+  "events": [
+    {
+      "ts": 33900,
+      "type": "REGISTER_TARGET",
+      "eid": "AW3N-TA",
+      "payload": {
+        "target_id": "T-AW3N-A",
+        "client_id": "RG-BEN-A",
+        "symbol": "600103.SH",
+        "desired_lots": 3,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 1,
+        "name": "受益方甲：牌号 600103 目标 3 手（旧批 NAME-ALPHA）"
+      }
+    },
+    {
+      "ts": 33960,
+      "type": "REGISTER_TARGET",
+      "eid": "AW3N-TB",
+      "payload": {
+        "target_id": "T-AW3N-B",
+        "client_id": "RG-BEN-B",
+        "symbol": "600103.SH",
+        "desired_lots": 3,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 2,
+        "name": "受益方乙：牌号 600103 目标 3 手（晚来真第二批 NAME-BETA）"
+      }
+    },
+    {
+      "ts": 34500,
+      "type": "QUOTE",
+      "eid": "AW3N-QA",
+      "payload": {
+        "commitment_id": "C-AW3N-ALPHA",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-A",
+        "batch_id": "B-AUD-600103-OLD",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-A",
+        "ref_lots": 3,
+        "valid_until": 54000
+      }
+    },
+    {
+      "ts": 34800,
+      "type": "QUOTE",
+      "eid": "AW3N-QB",
+      "payload": {
+        "commitment_id": "C-AW3N-BETA",
+        "lender_id": "L-AUD-2",
+        "alias_id": "L-NEW-B",
+        "batch_id": "B-AUD-600103-NEW",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-B",
+        "ref_lots": 3,
+        "valid_until": 54000,
+        "note": "第二家出借人 L-AUD-2 经 NAME-BETA 报真正的新批（上午仅报价）"
+      }
+    },
+    {
+      "ts": 34680,
+      "type": "BID_ADD",
+      "eid": "AW3N-EARLY",
+      "payload": {
+        "bid_id": "B-AW3N-EARLY",
+        "venue": "V1",
+        "symbol": "600103.SH",
+        "price_cents": 1005,
+        "lots": 3,
+        "cancel_at": 35040
+      }
+    },
+    {
+      "ts": 34920,
+      "type": "CONFIRM",
+      "eid": "AW3N-CA",
+      "payload": {
+        "lock_id": "LK-AW3N-A",
+        "commitment_id": "C-AW3N-ALPHA",
+        "confirm_id": "CF-AW3N-A",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-A",
+        "batch_id": "B-AUD-600103-OLD",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-A",
+        "lots": 3,
+        "valid_until": 54000,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 35040,
+      "type": "BID_CANCEL",
+      "eid": "AW3N-CANEARLY",
+      "payload": {
+        "bid_id": "B-AW3N-EARLY"
+      }
+    },
+    {
+      "ts": 35100,
+      "type": "RUN_TARGET",
+      "eid": "AW3N-A-R1",
+      "payload": {
+        "target_id": "T-AW3N-A",
+        "run_id": "AW3N-A-R1",
+        "note": "甲首段 IOC 无合格买盘零成交释放"
+      }
+    },
+    {
+      "ts": 35160,
+      "type": "BID_ADD",
+      "eid": "AW3N-V2S1",
+      "payload": {
+        "bid_id": "B-AW3N-V2-S1",
+        "venue": "V2",
+        "symbol": "600103.SH",
+        "price_cents": 1000,
+        "lots": 3
+      }
+    },
+    {
+      "ts": 35400,
+      "type": "RUN_TARGET",
+      "eid": "AW3N-A-R2",
+      "payload": {
+        "target_id": "T-AW3N-A",
+        "run_id": "AW3N-A-R2",
+        "note": "甲复办用旧批 LK-AW3N-A 在 V2 成交 3"
+      }
+    },
+    {
+      "ts": 36000,
+      "type": "RUN_TARGET",
+      "eid": "AW3N-B-W1",
+      "payload": {
+        "target_id": "T-AW3N-B",
+        "run_id": "AW3N-B-WAIT1",
+        "note": "乙上午只有新批报价、无正式锁：NO_LOCK 不发单（等待顺位第 1 次）"
+      }
+    },
+    {
+      "ts": 37200,
+      "type": "BID_ADD",
+      "eid": "AW3N-V1S2",
+      "payload": {
+        "bid_id": "B-AW3N-V1-S2",
+        "venue": "V1",
+        "symbol": "600103.SH",
+        "price_cents": 1000,
+        "lots": 2,
+        "note": "V1 买盘 2 手全天有效，等待晚批"
+      }
+    },
+    {
+      "ts": 48600,
+      "type": "RUN_TARGET",
+      "eid": "AW3N-B-W2",
+      "payload": {
+        "target_id": "T-AW3N-B",
+        "run_id": "AW3N-B-WAIT2",
+        "note": "午后仍无新批确认：NO_LOCK（等待顺位第 2 次，再次出现）"
+      }
+    },
+    {
+      "ts": 53400,
+      "type": "CONFIRM",
+      "eid": "AW3N-CB",
+      "payload": {
+        "lock_id": "LK-AW3N-B",
+        "commitment_id": "C-AW3N-BETA",
+        "confirm_id": "CF-AW3N-B",
+        "lender_id": "L-AUD-2",
+        "alias_id": "L-NEW-B",
+        "batch_id": "B-AUD-600103-NEW",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-B",
+        "lots": 3,
+        "valid_until": 54000,
+        "dispatch": false,
+        "note": "晚来的真正第二批 14:50 才正式锁 3 手——只赶得上末班场"
+      }
+    },
+    {
+      "ts": 53520,
+      "type": "BID_ADD",
+      "eid": "AW3N-V2LAST",
+      "payload": {
+        "bid_id": "B-AW3N-V2-LAST",
+        "venue": "V2",
+        "symbol": "600103.SH",
+        "price_cents": 1000,
+        "lots": 2,
+        "note": "末班 V2 买盘 2 手"
+      }
+    },
+    {
+      "ts": 53700,
+      "type": "RUN_TARGET",
+      "eid": "AW3N-B-R1",
+      "payload": {
+        "target_id": "T-AW3N-B",
+        "run_id": "AW3N-B-R1",
+        "note": "末班按新批已确认 3 手分场发单：V1 吃全天等待买盘 2、V2 吃末班买盘 1"
+      }
+    },
+    {
+      "ts": 54000,
+      "type": "CLOSE",
+      "eid": "AW3N-END",
+      "payload": {}
+    }
+  ]
+}

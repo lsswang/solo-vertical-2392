@@ -1,0 +1,164 @@
+{
+  "brand": "600103.SH",
+  "question": "同窗口后续成交只来自旧批时，与真正第二批相比结果如何？有效覆盖是否缩窄？",
+  "arm_old_only": {
+    "case_id": "W3-OLD-SHARED",
+    "arm": "old-only",
+    "names": [
+      "NAME-ALPHA",
+      "NAME-BETA"
+    ],
+    "name_batch_map": {
+      "NAME-ALPHA": [
+        "B-AUD-600103-OLD"
+      ],
+      "NAME-BETA": [
+        "B-AUD-600103-OLD"
+      ]
+    },
+    "verified_batches": [
+      "B-AUD-600103-OLD"
+    ],
+    "verified_locks": [
+      "LK-AW3-A",
+      "LK-AW3-B"
+    ],
+    "groups": [
+      "RG-BEN-A",
+      "RG-BEN-B"
+    ],
+    "group_filled_lots": {
+      "RG-BEN-A": 3,
+      "RG-BEN-B": 2
+    },
+    "later_second_name_fills": [
+      {
+        "sample_id": "SMP-W3-OLD-SHARED-F-0002",
+        "fill_id": "F-0002",
+        "clock": "10:20:00",
+        "venue": "V1",
+        "lots": 2,
+        "source_name": "NAME-BETA",
+        "alias_id": "L-AUD-B",
+        "lock_id": "LK-AW3-B",
+        "batch_id": "B-AUD-600103-OLD",
+        "client_id": "RG-BEN-B"
+      }
+    ],
+    "beta_later_fills_trace_old": true,
+    "unverified_source_claims": [
+      {
+        "sample_id": "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+        "clock": "14:50:00",
+        "source_name": "NAME-BETA",
+        "batch_id": "B-AUD-600103-NEW-CLAIM",
+        "quoted_lots": 2,
+        "verified_by_confirm": false
+      }
+    ],
+    "open_orders_preserved": []
+  },
+  "arm_true_second": {
+    "case_id": "W3-NEW-SECOND",
+    "arm": "true-second",
+    "names": [
+      "NAME-ALPHA",
+      "NAME-BETA"
+    ],
+    "name_batch_map": {
+      "NAME-ALPHA": [
+        "B-AUD-600103-OLD"
+      ],
+      "NAME-BETA": [
+        "B-AUD-600103-NEW"
+      ]
+    },
+    "verified_batches": [
+      "B-AUD-600103-NEW",
+      "B-AUD-600103-OLD"
+    ],
+    "verified_locks": [
+      "LK-AW3N-A",
+      "LK-AW3N-B"
+    ],
+    "groups": [
+      "RG-BEN-A",
+      "RG-BEN-B"
+    ],
+    "group_filled_lots": {
+      "RG-BEN-A": 3,
+      "RG-BEN-B": 3
+    },
+    "beta_fills": [
+      {
+        "sample_id": "SMP-W3-NEW-SECOND-F-0002",
+        "clock": "14:55:00",
+        "venue": "V1",
+        "lots": 2,
+        "source_name": "NAME-BETA",
+        "lock_id": "LK-AW3N-B",
+        "batch_id": "B-AUD-600103-NEW",
+        "client_id": "RG-BEN-B"
+      },
+      {
+        "sample_id": "SMP-W3-NEW-SECOND-F-0003",
+        "clock": "14:55:00",
+        "venue": "V2",
+        "lots": 1,
+        "source_name": "NAME-BETA",
+        "lock_id": "LK-AW3N-B",
+        "batch_id": "B-AUD-600103-NEW",
+        "client_id": "RG-BEN-B"
+      }
+    ],
+    "beta_fills_trace_new_batch_at_last_session": true,
+    "waiting_runs_before_confirm": [
+      {
+        "run_seq": 3,
+        "run_id": "AW3N-B-WAIT1",
+        "clock": "10:00:00",
+        "target_id": "T-AW3N-B",
+        "status": "NO_LOCK",
+        "filled_lots": 0,
+        "released_lots": 0
+      },
+      {
+        "run_seq": 4,
+        "run_id": "AW3N-B-WAIT2",
+        "clock": "13:30:00",
+        "target_id": "T-AW3N-B",
+        "status": "NO_LOCK",
+        "filled_lots": 0,
+        "released_lots": 0
+      }
+    ]
+  },
+  "naive_name_based_coverage": {
+    "rule": "按抽样盘看到的不同网名计数，把 NAME-ALPHA 与 NAME-BETA 当作两个独立来源",
+    "named_sources": 2,
+    "claimed_independent_batches": 2,
+    "claimed_group_or_source_coverages": 2
+  },
+  "lineage_effective_coverage": {
+    "rule": "抽查跟着履约样本走：按成交 Fill 的 lock→batch 链归集",
+    "old_arm_verified_batches": 1,
+    "pair_arm_verified_batches": 2,
+    "old_arm_fulfillment_groups": 2
+  },
+  "effective_coverage_narrowing": {
+    "is_narrowed": true,
+    "before_name_based_count": 2,
+    "after_lineage_count": 1,
+    "narrowed_by_sources": 1,
+    "statement": "旧批臂中 NAME-BETA 在 10:20 的后续成交（SMP-W3-OLD-SHARED-F-0002）经 LK-AW3-B 回溯到 B-AUD-600103-OLD，与 NAME-ALPHA 共批；名义上的 2 个独立来源覆盖，按履约链缩窄为有效 1 个共用批。"
+  },
+  "fixed_facts_capacity_only": {
+    "statement": "两家受益方的合法沉重场段承诺是固定事实：只降低当天可用重放槽，不进入覆盖计数，也不改变批次覆盖结论。",
+    "threshold_slots": 24,
+    "fixed_occupied_slots": 12,
+    "free_replay_slots": 12,
+    "fixed_facts_reduce_slots": true,
+    "fixed_facts_change_coverage": false
+  },
+  "comparison_verdict": "旧批臂与真第二批臂骨架相同、网名相同，但履约链结论相反：旧臂后续成交全部回到 OLD 批（共源，名义独立覆盖缩窄，须登记未达）；真第二批臂的 NAME-BETA 成交发生在 14:55 末班、全部落在 NEW 独立批，且此前两次运行均 NO_LOCK——晚来新批只赶得上末班，必须单独保留末班验证槽。"
+}

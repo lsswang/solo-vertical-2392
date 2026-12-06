@@ -1,0 +1,106 @@
+{
+  "case_id": "W1-SPLIT",
+  "window_id": "W1",
+  "arm": "main",
+  "title": "窗口一·正常分场成交（两处成交追同一原锁）",
+  "policy": "segmented",
+  "source_names": {
+    "L-AW1-A": "NAME-W1-DESK"
+  },
+  "replay_command": "python3 run_audit.py replay --case W1-SPLIT",
+  "events": [
+    {
+      "ts": 33300,
+      "type": "REGISTER_TARGET",
+      "eid": "AW1-T",
+      "payload": {
+        "target_id": "T-AW1",
+        "client_id": "RG-AUDIT-OK",
+        "symbol": "600101.SH",
+        "desired_lots": 4,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 1,
+        "name": "稽核窗口一：600101 分场成交溯源目标 4 手"
+      }
+    },
+    {
+      "ts": 33360,
+      "type": "QUOTE",
+      "eid": "AW1-Q",
+      "payload": {
+        "commitment_id": "C-AW1",
+        "lender_id": "L-AW1",
+        "alias_id": "L-AW1-A",
+        "batch_id": "B-AUD-600101",
+        "symbol": "600101.SH",
+        "client_id": "RG-AUDIT-OK",
+        "ref_lots": 4,
+        "valid_until": 54000,
+        "note": "窗口一唯一券源批（报价仅参考）"
+      }
+    },
+    {
+      "ts": 33600,
+      "type": "CONFIRM",
+      "eid": "AW1-C",
+      "payload": {
+        "lock_id": "LK-AW1",
+        "commitment_id": "C-AW1",
+        "confirm_id": "CF-AW1",
+        "lender_id": "L-AW1",
+        "alias_id": "L-AW1-A",
+        "batch_id": "B-AUD-600101",
+        "symbol": "600101.SH",
+        "client_id": "RG-AUDIT-OK",
+        "lots": 4,
+        "valid_until": 54000,
+        "dispatch": false
+      }
+    },
+    {
+      "ts": 34260,
+      "type": "BID_ADD",
+      "eid": "AW1-B1",
+      "payload": {
+        "bid_id": "B-AW1-V1",
+        "venue": "V1",
+        "symbol": "600101.SH",
+        "price_cents": 1000,
+        "lots": 2
+      }
+    },
+    {
+      "ts": 34260,
+      "type": "BID_ADD",
+      "eid": "AW1-B2",
+      "payload": {
+        "bid_id": "B-AW1-V2",
+        "venue": "V2",
+        "symbol": "600101.SH",
+        "price_cents": 1000,
+        "lots": 2
+      }
+    },
+    {
+      "ts": 34500,
+      "type": "RUN_TARGET",
+      "eid": "AW1-RUN",
+      "payload": {
+        "target_id": "T-AW1",
+        "run_id": "AW1-RUN1"
+      }
+    },
+    {
+      "ts": 34800,
+      "type": "CLOSE",
+      "eid": "AW1-END",
+      "payload": {}
+    }
+  ]
+}

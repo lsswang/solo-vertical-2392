@@ -1,0 +1,39 @@
+[
+  {
+    "anomaly_id": "ANM-001",
+    "kind": "SOURCE_INDEPENDENCE_CLAIM_UNMET",
+    "severity": "MUST_REGISTER_UNMET",
+    "registered": true,
+    "title": "W3 旧批臂「两个网名=两个独立来源」覆盖声称未达，须登记",
+    "message": "稽核类别 CAT-EVT-SOURCE 在 W3-OLD-SHARED 臂的名义目标「2 个独立批次来源」按履约链核验未达：NAME-ALPHA 与 NAME-BETA 两处成交同指 B-AUD-600103-OLD；10:20 第二网名后续成交 2 手（SMP-W3-OLD-SHARED-F-0002）只来自旧批。有效覆盖由名义 2 源缩窄为 1 共用批；该笔异常按规程登记未达，并由 W3-NEW-SECOND 真第二批末班回放补对照证据。",
+    "category_id": "CAT-EVT-SOURCE",
+    "group_id": "RG-AUDIT-OK",
+    "evidence_refs": [
+      "SMP-W3-OLD-SHARED-F-0001",
+      "SMP-W3-OLD-SHARED-F-0002",
+      "SMP-W3-OLD-SHARED-O-0001",
+      "SMP-W3-OLD-SHARED-O-0003",
+      "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+      "LK-AW3-A",
+      "LK-AW3-B",
+      "B-AUD-600103-OLD"
+    ],
+    "ref_release": "REL-600103-BETA-INDEP-CLAIM",
+    "status": "REGISTERED_OPEN"
+  },
+  {
+    "anomaly_id": "ANM-002",
+    "kind": "RESEARCH_GROUP_ADMISSION_MISSING_MATERIAL",
+    "severity": "ADMISSION_BLOCK",
+    "registered": true,
+    "title": "研究组 RG-AUDIT-LITE 材料不齐，准入未通过",
+    "message": "缺少材料：练习盘样本调取审批、本地整段回放环境核验证明；按稽核排程准入规则不签发当天排程、不交付回放样本包，其补全材料后可在下一稽核日重新申请。",
+    "category_id": null,
+    "group_id": "RG-AUDIT-LITE",
+    "evidence_refs": [
+      "group:RG-AUDIT-LITE"
+    ],
+    "ref_release": null,
+    "status": "REGISTERED_OPEN"
+  }
+]

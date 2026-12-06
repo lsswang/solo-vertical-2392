@@ -1,0 +1,361 @@
+[
+  {
+    "symbol": "600101.SH",
+    "batch_id": "B-AUD-600101",
+    "lender_ids": [
+      "L-AW1"
+    ],
+    "distinct_source_names": [
+      "NAME-W1-DESK"
+    ],
+    "distinct_aliases": [
+      "L-AW1-A"
+    ],
+    "distinct_lock_ids": [
+      "LK-AW1"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-AUDIT-OK"
+    ],
+    "case_ids": [
+      "W1-SPLIT"
+    ],
+    "arms": [
+      "main"
+    ],
+    "venues": [
+      "V1",
+      "V2"
+    ],
+    "sample_ids": [
+      "SMP-W1-SPLIT-F-0001",
+      "SMP-W1-SPLIT-F-0002"
+    ],
+    "fill_ids": [
+      "F-0001",
+      "F-0002"
+    ],
+    "total_lots": 4,
+    "per_case_lots": {
+      "W1-SPLIT": 4
+    },
+    "per_group_lots": {
+      "RG-AUDIT-OK": 4
+    },
+    "first_clock": "09:35:00",
+    "last_clock": "09:35:00",
+    "multiple_names_one_batch": false,
+    "source_independence_count": 1,
+    "note": "单一网名/别名批次。"
+  },
+  {
+    "symbol": "600102.SH",
+    "batch_id": "B-AUD-600102-Q",
+    "lender_ids": [
+      "L-AW2"
+    ],
+    "distinct_source_names": [
+      "NAME-W2-B"
+    ],
+    "distinct_aliases": [
+      "L-AW2-B"
+    ],
+    "distinct_lock_ids": [
+      "LK-AW2-Q"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-AUDIT-OK"
+    ],
+    "case_ids": [
+      "W2-DISRUPT"
+    ],
+    "arms": [
+      "main"
+    ],
+    "venues": [
+      "V2"
+    ],
+    "sample_ids": [
+      "SMP-W2-DISRUPT-F-0003"
+    ],
+    "fill_ids": [
+      "F-0003"
+    ],
+    "total_lots": 1,
+    "per_case_lots": {
+      "W2-DISRUPT": 1
+    },
+    "per_group_lots": {
+      "RG-AUDIT-OK": 1
+    },
+    "first_clock": "10:12:00",
+    "last_clock": "10:12:00",
+    "multiple_names_one_batch": false,
+    "source_independence_count": 1,
+    "note": "单一网名/别名批次。"
+  },
+  {
+    "symbol": "600102.SH",
+    "batch_id": "B-AUD-600102-R",
+    "lender_ids": [
+      "L-AW2"
+    ],
+    "distinct_source_names": [
+      "NAME-W2-A"
+    ],
+    "distinct_aliases": [
+      "L-AW2-A"
+    ],
+    "distinct_lock_ids": [
+      "LK-AW2-R"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-AUDIT-OK"
+    ],
+    "case_ids": [
+      "W2-DISRUPT"
+    ],
+    "arms": [
+      "main"
+    ],
+    "venues": [
+      "V1"
+    ],
+    "sample_ids": [
+      "SMP-W2-DISRUPT-F-0001",
+      "SMP-W2-DISRUPT-F-0002"
+    ],
+    "fill_ids": [
+      "F-0001",
+      "F-0002"
+    ],
+    "total_lots": 6,
+    "per_case_lots": {
+      "W2-DISRUPT": 6
+    },
+    "per_group_lots": {
+      "RG-AUDIT-OK": 6
+    },
+    "first_clock": "10:01:00",
+    "last_clock": "10:05:00",
+    "multiple_names_one_batch": false,
+    "source_independence_count": 1,
+    "note": "单一网名/别名批次。"
+  },
+  {
+    "symbol": "600103.SH",
+    "batch_id": "B-AUD-600103-NEW",
+    "lender_ids": [
+      "L-AUD-2"
+    ],
+    "distinct_source_names": [
+      "NAME-BETA"
+    ],
+    "distinct_aliases": [
+      "L-NEW-B"
+    ],
+    "distinct_lock_ids": [
+      "LK-AW3N-B"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-BEN-B"
+    ],
+    "case_ids": [
+      "W3-NEW-SECOND"
+    ],
+    "arms": [
+      "true-second"
+    ],
+    "venues": [
+      "V1",
+      "V2"
+    ],
+    "sample_ids": [
+      "SMP-W3-NEW-SECOND-F-0002",
+      "SMP-W3-NEW-SECOND-F-0003"
+    ],
+    "fill_ids": [
+      "F-0002",
+      "F-0003"
+    ],
+    "total_lots": 3,
+    "per_case_lots": {
+      "W3-NEW-SECOND": 3
+    },
+    "per_group_lots": {
+      "RG-BEN-B": 3
+    },
+    "first_clock": "14:55:00",
+    "last_clock": "14:55:00",
+    "multiple_names_one_batch": false,
+    "source_independence_count": 1,
+    "note": "单一网名/别名批次。"
+  },
+  {
+    "symbol": "600103.SH",
+    "batch_id": "B-AUD-600103-OLD",
+    "lender_ids": [
+      "L-AUD-SRC"
+    ],
+    "distinct_source_names": [
+      "NAME-ALPHA",
+      "NAME-BETA"
+    ],
+    "distinct_aliases": [
+      "L-AUD-A",
+      "L-AUD-B"
+    ],
+    "distinct_lock_ids": [
+      "LK-AW3-A",
+      "LK-AW3-B",
+      "LK-AW3N-A"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-BEN-A",
+      "RG-BEN-B"
+    ],
+    "case_ids": [
+      "W3-NEW-SECOND",
+      "W3-OLD-SHARED"
+    ],
+    "arms": [
+      "old-only",
+      "true-second"
+    ],
+    "venues": [
+      "V1",
+      "V2"
+    ],
+    "sample_ids": [
+      "SMP-W3-OLD-SHARED-F-0001",
+      "SMP-W3-NEW-SECOND-F-0001",
+      "SMP-W3-OLD-SHARED-F-0002"
+    ],
+    "fill_ids": [
+      "F-0001",
+      "F-0001",
+      "F-0002"
+    ],
+    "total_lots": 8,
+    "per_case_lots": {
+      "W3-NEW-SECOND": 3,
+      "W3-OLD-SHARED": 5
+    },
+    "per_group_lots": {
+      "RG-BEN-A": 6,
+      "RG-BEN-B": 2
+    },
+    "first_clock": "09:50:00",
+    "last_clock": "10:20:00",
+    "multiple_names_one_batch": true,
+    "source_independence_count": 1,
+    "note": "多个网名/别名指向同一批次：来源独立性按 1 个批次计；各组自己的履约成交仍分别计入其受益组覆盖。"
+  },
+  {
+    "symbol": "600201.SH",
+    "batch_id": "B-HEAVY-A-600201",
+    "lender_ids": [
+      "L-HEAVY-A"
+    ],
+    "distinct_source_names": [
+      "NAME-HA-A",
+      "NAME-HA-B"
+    ],
+    "distinct_aliases": [
+      "L-HA-A",
+      "L-HA-B"
+    ],
+    "distinct_lock_ids": [
+      "LK-HA1",
+      "LK-HA2"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-BEN-A"
+    ],
+    "case_ids": [
+      "HEAVY-A"
+    ],
+    "arms": [
+      "heavy"
+    ],
+    "venues": [
+      "V1",
+      "V2"
+    ],
+    "sample_ids": [
+      "SMP-HEAVY-A-F-0001",
+      "SMP-HEAVY-A-F-0002",
+      "SMP-HEAVY-A-F-0003",
+      "SMP-HEAVY-A-F-0004"
+    ],
+    "fill_ids": [
+      "F-0001",
+      "F-0002",
+      "F-0003",
+      "F-0004"
+    ],
+    "total_lots": 8,
+    "per_case_lots": {
+      "HEAVY-A": 8
+    },
+    "per_group_lots": {
+      "RG-BEN-A": 8
+    },
+    "first_clock": "09:30:00",
+    "last_clock": "10:30:00",
+    "multiple_names_one_batch": true,
+    "source_independence_count": 1,
+    "note": "多个网名/别名指向同一批次：来源独立性按 1 个批次计；各组自己的履约成交仍分别计入其受益组覆盖。"
+  },
+  {
+    "symbol": "600202.SH",
+    "batch_id": "B-HEAVY-B-600202",
+    "lender_ids": [
+      "L-HEAVY-B"
+    ],
+    "distinct_source_names": [
+      "NAME-HB-A",
+      "NAME-HB-B"
+    ],
+    "distinct_aliases": [
+      "L-HB-A",
+      "L-HB-B"
+    ],
+    "distinct_lock_ids": [
+      "LK-HB1",
+      "LK-HB2"
+    ],
+    "claimable_fulfillment_groups": [
+      "RG-BEN-B"
+    ],
+    "case_ids": [
+      "HEAVY-B"
+    ],
+    "arms": [
+      "heavy"
+    ],
+    "venues": [
+      "V2"
+    ],
+    "sample_ids": [
+      "SMP-HEAVY-B-F-0001",
+      "SMP-HEAVY-B-F-0002"
+    ],
+    "fill_ids": [
+      "F-0001",
+      "F-0002"
+    ],
+    "total_lots": 6,
+    "per_case_lots": {
+      "HEAVY-B": 6
+    },
+    "per_group_lots": {
+      "RG-BEN-B": 6
+    },
+    "first_clock": "13:25:00",
+    "last_clock": "13:35:00",
+    "multiple_names_one_batch": true,
+    "source_independence_count": 1,
+    "note": "多个网名/别名指向同一批次：来源独立性按 1 个批次计；各组自己的履约成交仍分别计入其受益组覆盖。"
+  }
+]

@@ -1,0 +1,5168 @@
+{
+  "generated_by": "lending_desk audit scheduling & stress replay (fake market, local)",
+  "audit_day_clock": "当日 09:00-15:00（事件脚本时刻）",
+  "day_replay_slot_threshold": 24,
+  "segments": [
+    {
+      "segment_id": "SEG-M1",
+      "label": "上午沉重场段一（受益方甲承诺）",
+      "start_clock": "09:00:00",
+      "end_clock": "10:00:00",
+      "capacity_slots": 4
+    },
+    {
+      "segment_id": "SEG-M2",
+      "label": "上午沉重场段二（甲承诺尾段＋共用批最短回放）",
+      "start_clock": "10:00:00",
+      "end_clock": "11:30:00",
+      "capacity_slots": 4
+    },
+    {
+      "segment_id": "SEG-LUNCH",
+      "label": "午间缓冲场",
+      "start_clock": "11:30:00",
+      "end_clock": "13:00:00",
+      "capacity_slots": 2
+    },
+    {
+      "segment_id": "SEG-A1",
+      "label": "午后沉重场段一（受益方乙承诺）",
+      "start_clock": "13:00:00",
+      "end_clock": "14:00:00",
+      "capacity_slots": 4
+    },
+    {
+      "segment_id": "SEG-A2",
+      "label": "午后沉重场段二（乙承诺尾段＋扰动回放）",
+      "start_clock": "14:00:00",
+      "end_clock": "14:45:00",
+      "capacity_slots": 4
+    },
+    {
+      "segment_id": "SEG-LAST",
+      "label": "末班验证场（晚来新批只赶得上这里）",
+      "start_clock": "14:45:00",
+      "end_clock": "15:00:00",
+      "capacity_slots": 6
+    }
+  ],
+  "fixed_commitments": [
+    {
+      "commitment_id": "FIX-HEAVY-A",
+      "owner_group": "RG-BEN-A",
+      "owner_name": "受益方甲",
+      "case_id": "HEAVY-A",
+      "cost_slots": 6,
+      "occupancy": {
+        "SEG-M1": 4,
+        "SEG-M2": 2
+      },
+      "window_clock": "09:00:00-11:30:00",
+      "legal_basis": "两家已有合法的沉重场段承诺：甲上午完整沉重运行已排定（真实回放 HEAVY-A），固定占用 M1 全段 4 槽与 M2 两槽。",
+      "is_fixed_fact": true,
+      "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+    },
+    {
+      "commitment_id": "FIX-HEAVY-B",
+      "owner_group": "RG-BEN-B",
+      "owner_name": "受益方乙",
+      "case_id": "HEAVY-B",
+      "cost_slots": 6,
+      "occupancy": {
+        "SEG-A1": 4,
+        "SEG-A2": 2
+      },
+      "window_clock": "13:00:00-14:45:00",
+      "legal_basis": "乙下午合法沉重场段承诺（真实回放 HEAVY-B），固定占用 A1 全段 4 槽与 A2 两槽。",
+      "is_fixed_fact": true,
+      "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+    }
+  ],
+  "groups": [
+    {
+      "group_id": "RG-AUDIT-OK",
+      "name": "教研稽核一组（材料齐全·执行组）",
+      "role": "EXECUTOR",
+      "categories": [
+        "CAT-EVT-SPLIT",
+        "CAT-EVT-DISRUPT",
+        "CAT-EVT-SOURCE"
+      ],
+      "materials": {
+        "research_charter": true,
+        "sample_access_approval": true,
+        "replay_environment_attestation": true,
+        "category_scope_agreement": true,
+        "review_contact": true
+      },
+      "material_labels": {
+        "research_charter": "教研章程与抽样授权",
+        "sample_access_approval": "练习盘样本调取审批",
+        "replay_environment_attestation": "本地整段回放环境核验证明",
+        "category_scope_agreement": "每类覆盖目标范围确认书",
+        "review_contact": "跨组复核联系人与交接清单"
+      },
+      "missing_materials": [],
+      "admitted": true,
+      "note": "材料齐全：可领取当天合格排程并实际产出压力回放与可取回样本。"
+    },
+    {
+      "group_id": "RG-REVIEW",
+      "name": "教研复核组（材料齐全·复核组）",
+      "role": "REVIEW",
+      "categories": [
+        "CAT-EVT-SPLIT",
+        "CAT-EVT-DISRUPT",
+        "CAT-EVT-SOURCE"
+      ],
+      "materials": {
+        "research_charter": true,
+        "sample_access_approval": true,
+        "replay_environment_attestation": true,
+        "category_scope_agreement": true,
+        "review_contact": true
+      },
+      "material_labels": {
+        "research_charter": "教研章程与抽样授权",
+        "sample_access_approval": "练习盘样本调取审批",
+        "replay_environment_attestation": "本地整段回放环境核验证明",
+        "category_scope_agreement": "每类覆盖目标范围确认书",
+        "review_contact": "跨组复核联系人与交接清单"
+      },
+      "missing_materials": [],
+      "admitted": true,
+      "note": "材料齐全但不执行当天排程；接收 source_materials 与样本包独立复核。"
+    },
+    {
+      "group_id": "RG-AUDIT-LITE",
+      "name": "教研稽核二组（材料不齐·申请组）",
+      "role": "APPLICANT",
+      "categories": [
+        "CAT-EVT-SPLIT",
+        "CAT-EVT-DISRUPT",
+        "CAT-EVT-SOURCE"
+      ],
+      "materials": {
+        "research_charter": true,
+        "sample_access_approval": false,
+        "replay_environment_attestation": false,
+        "category_scope_agreement": true,
+        "review_contact": true
+      },
+      "material_labels": {
+        "research_charter": "教研章程与抽样授权",
+        "sample_access_approval": "练习盘样本调取审批",
+        "replay_environment_attestation": "本地整段回放环境核验证明",
+        "category_scope_agreement": "每类覆盖目标范围确认书",
+        "review_contact": "跨组复核联系人与交接清单"
+      },
+      "missing_materials": [
+        "sample_access_approval",
+        "replay_environment_attestation"
+      ],
+      "admitted": false,
+      "note": "缺样本调取审批与回放环境核验证明：准入不通过，不签发排程。"
+    }
+  ],
+  "coverage_targets": [
+    {
+      "target_id": "TGT-SPLIT",
+      "category_id": "CAT-EVT-SPLIT",
+      "name": "分场成交可溯源覆盖",
+      "event_class": "不同市场事件①：正常分场成交怎样影响本地借券合约",
+      "description": "窗口一的分场成交必须每条带齐 lock/batch 来源链，且至少跨 V1/V2 两处场所、可追同一原锁（baseline_checks/match.py 的稽核放大）。",
+      "required": {
+        "min_fill_facts": 2,
+        "min_venues": 2,
+        "min_distinct_batches": 0,
+        "require_evidence": [
+          "fill_chain"
+        ]
+      },
+      "actual": {
+        "fill_facts": 2,
+        "fill_lots": 4,
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "distinct_batches": [
+          "B-AUD-600101"
+        ],
+        "evidence_tags": [
+          "fill_chain",
+          "source_claim_recorded"
+        ]
+      },
+      "met": true,
+      "gaps": []
+    },
+    {
+      "target_id": "TGT-DISRUPT",
+      "category_id": "CAT-EVT-DISRUPT",
+      "name": "市场扰动与顺位留痕覆盖",
+      "event_class": "不同市场事件②：买盘撤销/部分成交/复办",
+      "description": "窗口二必须保留三类顺位：IOC 未成交终结并释放、释放后同一目标复办再现成交、DAY 挂单排队且后续补撮合（终点可仍有未回余量）。",
+      "required": {
+        "min_fill_facts": 3,
+        "min_venues": 0,
+        "min_distinct_batches": 0,
+        "require_evidence": [
+          "unfilled_terminal",
+          "released_rerun",
+          "open_queue"
+        ]
+      },
+      "actual": {
+        "fill_facts": 3,
+        "fill_lots": 7,
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "distinct_batches": [
+          "B-AUD-600102-Q",
+          "B-AUD-600102-R"
+        ],
+        "evidence_tags": [
+          "fill_chain",
+          "open_queue",
+          "released_rerun",
+          "source_claim_recorded",
+          "unfilled_terminal"
+        ]
+      },
+      "met": true,
+      "gaps": []
+    },
+    {
+      "target_id": "TGT-SOURCE",
+      "category_id": "CAT-EVT-SOURCE",
+      "name": "网名共源识别与批次对照覆盖",
+      "event_class": "不同市场事件③：两处名字指向同一批 / 晚来第二批",
+      "description": "窗口三必须跑完「旧批共源臂 W3-OLD-SHARED」与「真第二批臂 W3-NEW-SECOND」同骨架对照；程序级按履约链核验到至少两个不同已确认批次，并对旧臂的名义独立声称登记未达。",
+      "required": {
+        "min_fill_facts": 5,
+        "min_venues": 0,
+        "min_distinct_batches": 2,
+        "require_evidence": [
+          "shared_name_dedup",
+          "second_batch_arm"
+        ]
+      },
+      "actual": {
+        "fill_facts": 5,
+        "fill_lots": 11,
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "distinct_batches": [
+          "B-AUD-600103-NEW",
+          "B-AUD-600103-OLD"
+        ],
+        "evidence_tags": [
+          "fill_chain",
+          "released_rerun",
+          "second_batch_arm",
+          "shared_name_dedup",
+          "source_claim_recorded",
+          "unfilled_terminal"
+        ]
+      },
+      "met": true,
+      "gaps": []
+    }
+  ],
+  "cases": {
+    "W1-SPLIT": {
+      "case_id": "W1-SPLIT",
+      "window_id": "W1",
+      "arm": "main",
+      "title": "窗口一·正常分场成交（两处成交追同一原锁）",
+      "category_id": "CAT-EVT-SPLIT",
+      "cost_slots_declared": 2,
+      "planned_segment": "SEG-LUNCH",
+      "source_names": {
+        "L-AW1-A": "NAME-W1-DESK"
+      },
+      "note": "baseline_checks/match.py 的稽核放大版：V1/V2 两张成交同锁同批。",
+      "event_steps": 7,
+      "audit_clean": true,
+      "replay_deterministic": true,
+      "source_report": {
+        "end_ts": 34800,
+        "end_clock": "09:40:00",
+        "locks": [
+          {
+            "lock_id": "LK-AW1",
+            "commitment_id": "C-AW1",
+            "lender_id": "L-AW1",
+            "alias_id": "L-AW1-A",
+            "batch_id": "B-AUD-600101",
+            "symbol": "600101.SH",
+            "client_id": "RG-AUDIT-OK",
+            "confirmed_lots": 4,
+            "recalled_lots": 0,
+            "active_lots": 4,
+            "landed_lots": 4,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0001",
+                "order_id": "O-0001",
+                "target_id": "T-AW1",
+                "client_id": "RG-AUDIT-OK",
+                "venue": "V1",
+                "bid_id": "B-AW1-V1",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 34500,
+                "clock": "09:35:00"
+              },
+              {
+                "fill_id": "F-0002",
+                "order_id": "O-0002",
+                "target_id": "T-AW1",
+                "client_id": "RG-AUDIT-OK",
+                "venue": "V2",
+                "bid_id": "B-AW1-V2",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 34500,
+                "clock": "09:35:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          }
+        ],
+        "total_confirmed_lots": 4,
+        "total_recalled_lots": 0,
+        "total_landed_lots": 4,
+        "total_open_reserved_lots": 0,
+        "all_no_double_support": true
+      },
+      "facts": {
+        "fills": [
+          {
+            "sample_id": "SMP-W1-SPLIT-F-0001",
+            "fact_type": "FILL",
+            "case_id": "W1-SPLIT",
+            "window_id": "W1",
+            "arm": "main",
+            "category_id": "CAT-EVT-SPLIT",
+            "seq_in_case": 1,
+            "fill_id": "F-0001",
+            "order_id": "O-0001",
+            "run_id": "AW1-RUN1",
+            "target_id": "T-AW1",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600101.SH",
+            "brand": "600101.SH",
+            "venue": "V1",
+            "bid_id": "B-AW1-V1",
+            "ts": 34500,
+            "clock": "09:35:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-AW1",
+            "commitment_id": "C-AW1",
+            "lender_id": "L-AW1",
+            "alias_id": "L-AW1-A",
+            "source_name": "NAME-W1-DESK",
+            "batch_id": "B-AUD-600101",
+            "trace_chain": [
+              "F-0001",
+              "O-0001",
+              "LK-AW1",
+              "C-AW1",
+              "L-AW1",
+              "L-AW1-A",
+              "B-AUD-600101"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W1-SPLIT-F-0001"
+          },
+          {
+            "sample_id": "SMP-W1-SPLIT-F-0002",
+            "fact_type": "FILL",
+            "case_id": "W1-SPLIT",
+            "window_id": "W1",
+            "arm": "main",
+            "category_id": "CAT-EVT-SPLIT",
+            "seq_in_case": 2,
+            "fill_id": "F-0002",
+            "order_id": "O-0002",
+            "run_id": "AW1-RUN1",
+            "target_id": "T-AW1",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600101.SH",
+            "brand": "600101.SH",
+            "venue": "V2",
+            "bid_id": "B-AW1-V2",
+            "ts": 34500,
+            "clock": "09:35:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-AW1",
+            "commitment_id": "C-AW1",
+            "lender_id": "L-AW1",
+            "alias_id": "L-AW1-A",
+            "source_name": "NAME-W1-DESK",
+            "batch_id": "B-AUD-600101",
+            "trace_chain": [
+              "F-0002",
+              "O-0002",
+              "LK-AW1",
+              "C-AW1",
+              "L-AW1",
+              "L-AW1-A",
+              "B-AUD-600101"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W1-SPLIT-F-0002"
+          }
+        ],
+        "orders": [
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W1-SPLIT-O-0001",
+            "case_id": "W1-SPLIT",
+            "window_id": "W1",
+            "arm": "main",
+            "category_id": "CAT-EVT-SPLIT",
+            "order_seq": 1,
+            "venue_order_seq": 1,
+            "order_id": "O-0001",
+            "run_id": "AW1-RUN1",
+            "target_id": "T-AW1",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600101.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 2,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 34500,
+            "created_clock": "09:35:00",
+            "terminal_ts": 34500,
+            "terminal_clock": "09:35:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0001"
+            ],
+            "lock_id": "LK-AW1",
+            "commitment_id": "C-AW1",
+            "lender_id": "L-AW1",
+            "alias_id": "L-AW1-A",
+            "source_name": "NAME-W1-DESK",
+            "batch_id": "B-AUD-600101"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W1-SPLIT-O-0002",
+            "case_id": "W1-SPLIT",
+            "window_id": "W1",
+            "arm": "main",
+            "category_id": "CAT-EVT-SPLIT",
+            "order_seq": 2,
+            "venue_order_seq": 1,
+            "order_id": "O-0002",
+            "run_id": "AW1-RUN1",
+            "target_id": "T-AW1",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600101.SH",
+            "venue": "V2",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 2,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 34500,
+            "created_clock": "09:35:00",
+            "terminal_ts": 34500,
+            "terminal_clock": "09:35:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0002"
+            ],
+            "lock_id": "LK-AW1",
+            "commitment_id": "C-AW1",
+            "lender_id": "L-AW1",
+            "alias_id": "L-AW1-A",
+            "source_name": "NAME-W1-DESK",
+            "batch_id": "B-AUD-600101"
+          }
+        ],
+        "runs": [
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W1-SPLIT-RUN-AW1-RUN1",
+            "case_id": "W1-SPLIT",
+            "window_id": "W1",
+            "arm": "main",
+            "category_id": "CAT-EVT-SPLIT",
+            "run_seq": 1,
+            "run_id": "AW1-RUN1",
+            "target_id": "T-AW1",
+            "ts": 34500,
+            "clock": "09:35:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 4,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0001",
+              "O-0002"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 4 手；按已核锁证据可发 4 手（可用锁 4 手，策略=segmented，TIF=IOC）"
+          }
+        ],
+        "claims": [
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W1-SPLIT-Q-C-AW1",
+            "case_id": "W1-SPLIT",
+            "window_id": "W1",
+            "arm": "main",
+            "category_id": "CAT-EVT-SPLIT",
+            "commitment_id": "C-AW1",
+            "lender_id": "L-AW1",
+            "alias_id": "L-AW1-A",
+            "source_name": "NAME-W1-DESK",
+            "batch_id": "B-AUD-600101",
+            "symbol": "600101.SH",
+            "client_id": "RG-AUDIT-OK",
+            "quoted_lots": 4,
+            "ts": 33360,
+            "clock": "09:16:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 4,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          }
+        ]
+      }
+    },
+    "W2-DISRUPT": {
+      "case_id": "W2-DISRUPT",
+      "window_id": "W2",
+      "arm": "main",
+      "title": "窗口二·市场事件扰动（撤买盘/释放/复办/排队顺位）",
+      "category_id": "CAT-EVT-DISRUPT",
+      "cost_slots_declared": 2,
+      "planned_segment": "SEG-A2",
+      "source_names": {
+        "L-AW2-A": "NAME-W2-A",
+        "L-AW2-B": "NAME-W2-B"
+      },
+      "note": "未成交终结、释放后复办再现、DAY 排队补撮合三类顺位全部保留。",
+      "event_steps": 16,
+      "audit_clean": true,
+      "replay_deterministic": true,
+      "source_report": {
+        "end_ts": 36900,
+        "end_clock": "10:15:00",
+        "locks": [
+          {
+            "lock_id": "LK-AW2-Q",
+            "commitment_id": "C-AW2-Q",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-B",
+            "batch_id": "B-AUD-600102-Q",
+            "symbol": "600102.SH",
+            "client_id": "RG-AUDIT-OK",
+            "confirmed_lots": 2,
+            "recalled_lots": 0,
+            "active_lots": 2,
+            "landed_lots": 1,
+            "open_reserved_lots": 1,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0003",
+                "order_id": "O-0003",
+                "target_id": "T-AW2-QUEUE",
+                "client_id": "RG-AUDIT-OK",
+                "venue": "V2",
+                "bid_id": "B-AW2-Q-OK",
+                "price": "10.00",
+                "lots": 1,
+                "ts": 36720,
+                "clock": "10:12:00"
+              }
+            ],
+            "open_orders": [
+              {
+                "order_id": "O-0003",
+                "target_id": "T-AW2-QUEUE",
+                "client_id": "RG-AUDIT-OK",
+                "venue": "V2",
+                "limit": "10.00",
+                "qty": 2,
+                "filled": 1,
+                "remaining": 1,
+                "status": "PARTIALLY_FILLED",
+                "created_clock": "10:07:00"
+              }
+            ],
+            "no_double_support": true
+          },
+          {
+            "lock_id": "LK-AW2-R",
+            "commitment_id": "C-AW2-R",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-A",
+            "batch_id": "B-AUD-600102-R",
+            "symbol": "600102.SH",
+            "client_id": "RG-AUDIT-OK",
+            "confirmed_lots": 6,
+            "recalled_lots": 0,
+            "active_lots": 6,
+            "landed_lots": 6,
+            "open_reserved_lots": 0,
+            "released_lots": 3,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0001",
+                "order_id": "O-0001",
+                "target_id": "T-AW2-RERUN",
+                "client_id": "RG-AUDIT-OK",
+                "venue": "V1",
+                "bid_id": "B-AW2-R-V1",
+                "price": "10.00",
+                "lots": 3,
+                "ts": 36060,
+                "clock": "10:01:00"
+              },
+              {
+                "fill_id": "F-0002",
+                "order_id": "O-0002",
+                "target_id": "T-AW2-RERUN",
+                "client_id": "RG-AUDIT-OK",
+                "venue": "V1",
+                "bid_id": "B-AW2-R-V1-NEW",
+                "price": "10.00",
+                "lots": 3,
+                "ts": 36300,
+                "clock": "10:05:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          }
+        ],
+        "total_confirmed_lots": 8,
+        "total_recalled_lots": 0,
+        "total_landed_lots": 7,
+        "total_open_reserved_lots": 1,
+        "all_no_double_support": true
+      },
+      "facts": {
+        "fills": [
+          {
+            "sample_id": "SMP-W2-DISRUPT-F-0001",
+            "fact_type": "FILL",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "seq_in_case": 1,
+            "fill_id": "F-0001",
+            "order_id": "O-0001",
+            "run_id": "AW2-RUN1",
+            "target_id": "T-AW2-RERUN",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600102.SH",
+            "brand": "600102.SH",
+            "venue": "V1",
+            "bid_id": "B-AW2-R-V1",
+            "ts": 36060,
+            "clock": "10:01:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 3,
+            "lock_id": "LK-AW2-R",
+            "commitment_id": "C-AW2-R",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-A",
+            "source_name": "NAME-W2-A",
+            "batch_id": "B-AUD-600102-R",
+            "trace_chain": [
+              "F-0001",
+              "O-0001",
+              "LK-AW2-R",
+              "C-AW2-R",
+              "L-AW2",
+              "L-AW2-A",
+              "B-AUD-600102-R"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W2-DISRUPT-F-0001"
+          },
+          {
+            "sample_id": "SMP-W2-DISRUPT-F-0002",
+            "fact_type": "FILL",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "seq_in_case": 2,
+            "fill_id": "F-0002",
+            "order_id": "O-0002",
+            "run_id": "AW2-RERUN-1",
+            "target_id": "T-AW2-RERUN",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600102.SH",
+            "brand": "600102.SH",
+            "venue": "V1",
+            "bid_id": "B-AW2-R-V1-NEW",
+            "ts": 36300,
+            "clock": "10:05:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 3,
+            "lock_id": "LK-AW2-R",
+            "commitment_id": "C-AW2-R",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-A",
+            "source_name": "NAME-W2-A",
+            "batch_id": "B-AUD-600102-R",
+            "trace_chain": [
+              "F-0002",
+              "O-0002",
+              "LK-AW2-R",
+              "C-AW2-R",
+              "L-AW2",
+              "L-AW2-A",
+              "B-AUD-600102-R"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W2-DISRUPT-F-0002"
+          },
+          {
+            "sample_id": "SMP-W2-DISRUPT-F-0003",
+            "fact_type": "FILL",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "seq_in_case": 3,
+            "fill_id": "F-0003",
+            "order_id": "O-0003",
+            "run_id": "AW2-Q-RUN1",
+            "target_id": "T-AW2-QUEUE",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600102.SH",
+            "brand": "600102.SH",
+            "venue": "V2",
+            "bid_id": "B-AW2-Q-OK",
+            "ts": 36720,
+            "clock": "10:12:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 1,
+            "lock_id": "LK-AW2-Q",
+            "commitment_id": "C-AW2-Q",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-B",
+            "source_name": "NAME-W2-B",
+            "batch_id": "B-AUD-600102-Q",
+            "trace_chain": [
+              "F-0003",
+              "O-0003",
+              "LK-AW2-Q",
+              "C-AW2-Q",
+              "L-AW2",
+              "L-AW2-B",
+              "B-AUD-600102-Q"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W2-DISRUPT-F-0003"
+          }
+        ],
+        "orders": [
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W2-DISRUPT-O-0001",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "order_seq": 1,
+            "venue_order_seq": 1,
+            "order_id": "O-0001",
+            "run_id": "AW2-RUN1",
+            "target_id": "T-AW2-RERUN",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600102.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 6,
+            "filled": 3,
+            "remaining": 3,
+            "status": "CANCELLED",
+            "created_ts": 36060,
+            "created_clock": "10:01:00",
+            "terminal_ts": 36060,
+            "terminal_clock": "10:01:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0001"
+            ],
+            "lock_id": "LK-AW2-R",
+            "commitment_id": "C-AW2-R",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-A",
+            "source_name": "NAME-W2-A",
+            "batch_id": "B-AUD-600102-R"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W2-DISRUPT-O-0002",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "order_seq": 2,
+            "venue_order_seq": 2,
+            "order_id": "O-0002",
+            "run_id": "AW2-RERUN-1",
+            "target_id": "T-AW2-RERUN",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600102.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 3,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 36300,
+            "created_clock": "10:05:00",
+            "terminal_ts": 36300,
+            "terminal_clock": "10:05:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0002"
+            ],
+            "lock_id": "LK-AW2-R",
+            "commitment_id": "C-AW2-R",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-A",
+            "source_name": "NAME-W2-A",
+            "batch_id": "B-AUD-600102-R"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W2-DISRUPT-O-0003",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "order_seq": 3,
+            "venue_order_seq": 1,
+            "order_id": "O-0003",
+            "run_id": "AW2-Q-RUN1",
+            "target_id": "T-AW2-QUEUE",
+            "client_id": "RG-AUDIT-OK",
+            "group_id": "RG-AUDIT-OK",
+            "symbol": "600102.SH",
+            "venue": "V2",
+            "tif": "DAY",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 1,
+            "remaining": 1,
+            "status": "PARTIALLY_FILLED",
+            "created_ts": 36420,
+            "created_clock": "10:07:00",
+            "terminal_ts": null,
+            "terminal_clock": null,
+            "is_open": true,
+            "fill_ids": [
+              "F-0003"
+            ],
+            "lock_id": "LK-AW2-Q",
+            "commitment_id": "C-AW2-Q",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-B",
+            "source_name": "NAME-W2-B",
+            "batch_id": "B-AUD-600102-Q"
+          }
+        ],
+        "runs": [
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W2-DISRUPT-RUN-AW2-RUN1",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "run_seq": 1,
+            "run_id": "AW2-RUN1",
+            "target_id": "T-AW2-RERUN",
+            "ts": 36060,
+            "clock": "10:01:00",
+            "kind": "RUN_TARGET",
+            "status": "PARTIAL_FILL",
+            "filled_lots": 3,
+            "released_lots": 3,
+            "order_ids": [
+              "O-0001"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 6 手；按已核锁证据可发 6 手（可用锁 8 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W2-DISRUPT-RUN-AW2-RERUN-1",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "run_seq": 2,
+            "run_id": "AW2-RERUN-1",
+            "target_id": "T-AW2-RERUN",
+            "ts": 36300,
+            "clock": "10:05:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 3,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0002"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 5 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W2-DISRUPT-RUN-AW2-Q-RUN1",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "run_seq": 3,
+            "run_id": "AW2-Q-RUN1",
+            "target_id": "T-AW2-QUEUE",
+            "ts": 36420,
+            "clock": "10:07:00",
+            "kind": "RUN_TARGET",
+            "status": "NO_FILL",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0003"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 2 手；按已核锁证据可发 2 手（可用锁 2 手，策略=segmented，TIF=DAY）"
+          }
+        ],
+        "claims": [
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W2-DISRUPT-Q-C-AW2-R",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "commitment_id": "C-AW2-R",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-A",
+            "source_name": "NAME-W2-A",
+            "batch_id": "B-AUD-600102-R",
+            "symbol": "600102.SH",
+            "client_id": "RG-AUDIT-OK",
+            "quoted_lots": 6,
+            "ts": 34800,
+            "clock": "09:40:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 6,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          },
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W2-DISRUPT-Q-C-AW2-Q",
+            "case_id": "W2-DISRUPT",
+            "window_id": "W2",
+            "arm": "main",
+            "category_id": "CAT-EVT-DISRUPT",
+            "commitment_id": "C-AW2-Q",
+            "lender_id": "L-AW2",
+            "alias_id": "L-AW2-B",
+            "source_name": "NAME-W2-B",
+            "batch_id": "B-AUD-600102-Q",
+            "symbol": "600102.SH",
+            "client_id": "RG-AUDIT-OK",
+            "quoted_lots": 2,
+            "ts": 34860,
+            "clock": "09:41:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 2,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          }
+        ]
+      }
+    },
+    "W3-OLD-SHARED": {
+      "case_id": "W3-OLD-SHARED",
+      "window_id": "W3",
+      "arm": "old-only",
+      "title": "窗口三·共源网名旧批臂（两名同批，后续成交只来自旧批）",
+      "category_id": "CAT-EVT-SOURCE",
+      "cost_slots_declared": 2,
+      "planned_segment": "SEG-M2",
+      "source_names": {
+        "L-AUD-A": "NAME-ALPHA",
+        "L-AUD-B": "NAME-BETA"
+      },
+      "note": "稽核主对照 A：不能从两个网名推定两个独立来源。",
+      "event_steps": 16,
+      "audit_clean": true,
+      "replay_deterministic": true,
+      "source_report": {
+        "end_ts": 54000,
+        "end_clock": "15:00:00",
+        "locks": [
+          {
+            "lock_id": "LK-AW3-A",
+            "commitment_id": "C-AW3-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "batch_id": "B-AUD-600103-OLD",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-A",
+            "confirmed_lots": 3,
+            "recalled_lots": 0,
+            "active_lots": 3,
+            "landed_lots": 3,
+            "open_reserved_lots": 0,
+            "released_lots": 3,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0001",
+                "order_id": "O-0002",
+                "target_id": "T-AW3-A",
+                "client_id": "RG-BEN-A",
+                "venue": "V2",
+                "bid_id": "B-AW3-V2-S1",
+                "price": "10.00",
+                "lots": 3,
+                "ts": 35400,
+                "clock": "09:50:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          },
+          {
+            "lock_id": "LK-AW3-B",
+            "commitment_id": "C-AW3-BETA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-B",
+            "batch_id": "B-AUD-600103-OLD",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-B",
+            "confirmed_lots": 2,
+            "recalled_lots": 0,
+            "active_lots": 2,
+            "landed_lots": 2,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0002",
+                "order_id": "O-0003",
+                "target_id": "T-AW3-B",
+                "client_id": "RG-BEN-B",
+                "venue": "V1",
+                "bid_id": "B-AW3-V1-S2",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 37200,
+                "clock": "10:20:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          }
+        ],
+        "total_confirmed_lots": 5,
+        "total_recalled_lots": 0,
+        "total_landed_lots": 5,
+        "total_open_reserved_lots": 0,
+        "all_no_double_support": true
+      },
+      "facts": {
+        "fills": [
+          {
+            "sample_id": "SMP-W3-OLD-SHARED-F-0001",
+            "fact_type": "FILL",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "seq_in_case": 1,
+            "fill_id": "F-0001",
+            "order_id": "O-0002",
+            "run_id": "AW3-A-R2",
+            "target_id": "T-AW3-A",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600103.SH",
+            "brand": "600103.SH",
+            "venue": "V2",
+            "bid_id": "B-AW3-V2-S1",
+            "ts": 35400,
+            "clock": "09:50:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 3,
+            "lock_id": "LK-AW3-A",
+            "commitment_id": "C-AW3-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD",
+            "trace_chain": [
+              "F-0001",
+              "O-0002",
+              "LK-AW3-A",
+              "C-AW3-ALPHA",
+              "L-AUD-SRC",
+              "L-AUD-A",
+              "B-AUD-600103-OLD"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W3-OLD-SHARED-F-0001"
+          },
+          {
+            "sample_id": "SMP-W3-OLD-SHARED-F-0002",
+            "fact_type": "FILL",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "seq_in_case": 2,
+            "fill_id": "F-0002",
+            "order_id": "O-0003",
+            "run_id": "AW3-B-R1",
+            "target_id": "T-AW3-B",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600103.SH",
+            "brand": "600103.SH",
+            "venue": "V1",
+            "bid_id": "B-AW3-V1-S2",
+            "ts": 37200,
+            "clock": "10:20:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-AW3-B",
+            "commitment_id": "C-AW3-BETA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-OLD",
+            "trace_chain": [
+              "F-0002",
+              "O-0003",
+              "LK-AW3-B",
+              "C-AW3-BETA",
+              "L-AUD-SRC",
+              "L-AUD-B",
+              "B-AUD-600103-OLD"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W3-OLD-SHARED-F-0002"
+          }
+        ],
+        "orders": [
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-OLD-SHARED-O-0001",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 1,
+            "venue_order_seq": 1,
+            "order_id": "O-0001",
+            "run_id": "AW3-A-R1",
+            "target_id": "T-AW3-A",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600103.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 0,
+            "remaining": 3,
+            "status": "CANCELLED",
+            "created_ts": 35100,
+            "created_clock": "09:45:00",
+            "terminal_ts": 35100,
+            "terminal_clock": "09:45:00",
+            "is_open": false,
+            "fill_ids": [],
+            "lock_id": "LK-AW3-A",
+            "commitment_id": "C-AW3-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-OLD-SHARED-O-0002",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 2,
+            "venue_order_seq": 1,
+            "order_id": "O-0002",
+            "run_id": "AW3-A-R2",
+            "target_id": "T-AW3-A",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600103.SH",
+            "venue": "V2",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 3,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 35400,
+            "created_clock": "09:50:00",
+            "terminal_ts": 35400,
+            "terminal_clock": "09:50:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0001"
+            ],
+            "lock_id": "LK-AW3-A",
+            "commitment_id": "C-AW3-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-OLD-SHARED-O-0003",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 3,
+            "venue_order_seq": 2,
+            "order_id": "O-0003",
+            "run_id": "AW3-B-R1",
+            "target_id": "T-AW3-B",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600103.SH",
+            "venue": "V1",
+            "tif": "DAY",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 2,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 35700,
+            "created_clock": "09:55:00",
+            "terminal_ts": 37200,
+            "terminal_clock": "10:20:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0002"
+            ],
+            "lock_id": "LK-AW3-B",
+            "commitment_id": "C-AW3-BETA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-OLD"
+          }
+        ],
+        "runs": [
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-OLD-SHARED-RUN-AW3-A-R1",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 1,
+            "run_id": "AW3-A-R1",
+            "target_id": "T-AW3-A",
+            "ts": 35100,
+            "clock": "09:45:00",
+            "kind": "RUN_TARGET",
+            "status": "NO_FILL",
+            "filled_lots": 0,
+            "released_lots": 3,
+            "order_ids": [
+              "O-0001"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 3 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-OLD-SHARED-RUN-AW3-A-R2",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 2,
+            "run_id": "AW3-A-R2",
+            "target_id": "T-AW3-A",
+            "ts": 35400,
+            "clock": "09:50:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 3,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0002"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 3 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-OLD-SHARED-RUN-AW3-B-R1",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 3,
+            "run_id": "AW3-B-R1",
+            "target_id": "T-AW3-B",
+            "ts": 35700,
+            "clock": "09:55:00",
+            "kind": "RUN_TARGET",
+            "status": "NO_FILL",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0003"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 2 手；按已核锁证据可发 2 手（可用锁 2 手，策略=segmented，TIF=DAY）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-OLD-SHARED-RUN-AW3-LATE-SCAN:T-AW3-A",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 4,
+            "run_id": "AW3-LATE-SCAN:T-AW3-A",
+            "target_id": "T-AW3-A",
+            "ts": 53700,
+            "clock": "14:55:00",
+            "kind": "RUN_WAITING",
+            "status": "TARGET_DONE",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [],
+            "fill_ids": [],
+            "message": "目标 T-AW3-A 已成交 3 手，敞口达成，不再发单"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-OLD-SHARED-RUN-AW3-LATE-SCAN:T-AW3-B",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 5,
+            "run_id": "AW3-LATE-SCAN:T-AW3-B",
+            "target_id": "T-AW3-B",
+            "ts": 53700,
+            "clock": "14:55:00",
+            "kind": "RUN_WAITING",
+            "status": "TARGET_DONE",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [],
+            "fill_ids": [],
+            "message": "目标 T-AW3-B 已成交 2 手，敞口达成，不再发单"
+          }
+        ],
+        "claims": [
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W3-OLD-SHARED-Q-C-AW3-ALPHA",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "commitment_id": "C-AW3-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-A",
+            "quoted_lots": 3,
+            "ts": 34500,
+            "clock": "09:35:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 5,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          },
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W3-OLD-SHARED-Q-C-AW3-BETA",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "commitment_id": "C-AW3-BETA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-OLD",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-B",
+            "quoted_lots": 2,
+            "ts": 34560,
+            "clock": "09:36:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 5,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          },
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+            "case_id": "W3-OLD-SHARED",
+            "window_id": "W3",
+            "arm": "old-only",
+            "category_id": "CAT-EVT-SOURCE",
+            "commitment_id": "C-AW3-CLAIMNEW",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-NEW-CLAIM",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-B",
+            "quoted_lots": 2,
+            "ts": 53400,
+            "clock": "14:50:00",
+            "verified_by_confirm": false,
+            "confirmed_lots_on_batch": 0,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          }
+        ]
+      }
+    },
+    "W3-NEW-SECOND": {
+      "case_id": "W3-NEW-SECOND",
+      "window_id": "W3",
+      "arm": "true-second",
+      "title": "窗口三·真第二批臂（晚来新批 14:50 确认，只赶末班）",
+      "category_id": "CAT-EVT-SOURCE",
+      "cost_slots_declared": 3,
+      "planned_segment": "SEG-LAST",
+      "source_names": {
+        "L-AUD-A": "NAME-ALPHA",
+        "L-NEW-B": "NAME-BETA"
+      },
+      "note": "稽核主对照 B：同牌号同网名骨架，第二批次确为独立新批。",
+      "event_steps": 17,
+      "audit_clean": true,
+      "replay_deterministic": true,
+      "source_report": {
+        "end_ts": 54000,
+        "end_clock": "15:00:00",
+        "locks": [
+          {
+            "lock_id": "LK-AW3N-A",
+            "commitment_id": "C-AW3N-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "batch_id": "B-AUD-600103-OLD",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-A",
+            "confirmed_lots": 3,
+            "recalled_lots": 0,
+            "active_lots": 3,
+            "landed_lots": 3,
+            "open_reserved_lots": 0,
+            "released_lots": 3,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0001",
+                "order_id": "O-0002",
+                "target_id": "T-AW3N-A",
+                "client_id": "RG-BEN-A",
+                "venue": "V2",
+                "bid_id": "B-AW3N-V2-S1",
+                "price": "10.00",
+                "lots": 3,
+                "ts": 35400,
+                "clock": "09:50:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          },
+          {
+            "lock_id": "LK-AW3N-B",
+            "commitment_id": "C-AW3N-BETA",
+            "lender_id": "L-AUD-2",
+            "alias_id": "L-NEW-B",
+            "batch_id": "B-AUD-600103-NEW",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-B",
+            "confirmed_lots": 3,
+            "recalled_lots": 0,
+            "active_lots": 3,
+            "landed_lots": 3,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0002",
+                "order_id": "O-0003",
+                "target_id": "T-AW3N-B",
+                "client_id": "RG-BEN-B",
+                "venue": "V1",
+                "bid_id": "B-AW3N-V1-S2",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 53700,
+                "clock": "14:55:00"
+              },
+              {
+                "fill_id": "F-0003",
+                "order_id": "O-0004",
+                "target_id": "T-AW3N-B",
+                "client_id": "RG-BEN-B",
+                "venue": "V2",
+                "bid_id": "B-AW3N-V2-LAST",
+                "price": "10.00",
+                "lots": 1,
+                "ts": 53700,
+                "clock": "14:55:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          }
+        ],
+        "total_confirmed_lots": 6,
+        "total_recalled_lots": 0,
+        "total_landed_lots": 6,
+        "total_open_reserved_lots": 0,
+        "all_no_double_support": true
+      },
+      "facts": {
+        "fills": [
+          {
+            "sample_id": "SMP-W3-NEW-SECOND-F-0001",
+            "fact_type": "FILL",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "seq_in_case": 1,
+            "fill_id": "F-0001",
+            "order_id": "O-0002",
+            "run_id": "AW3N-A-R2",
+            "target_id": "T-AW3N-A",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600103.SH",
+            "brand": "600103.SH",
+            "venue": "V2",
+            "bid_id": "B-AW3N-V2-S1",
+            "ts": 35400,
+            "clock": "09:50:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 3,
+            "lock_id": "LK-AW3N-A",
+            "commitment_id": "C-AW3N-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD",
+            "trace_chain": [
+              "F-0001",
+              "O-0002",
+              "LK-AW3N-A",
+              "C-AW3N-ALPHA",
+              "L-AUD-SRC",
+              "L-AUD-A",
+              "B-AUD-600103-OLD"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W3-NEW-SECOND-F-0001"
+          },
+          {
+            "sample_id": "SMP-W3-NEW-SECOND-F-0002",
+            "fact_type": "FILL",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "seq_in_case": 2,
+            "fill_id": "F-0002",
+            "order_id": "O-0003",
+            "run_id": "AW3N-B-R1",
+            "target_id": "T-AW3N-B",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600103.SH",
+            "brand": "600103.SH",
+            "venue": "V1",
+            "bid_id": "B-AW3N-V1-S2",
+            "ts": 53700,
+            "clock": "14:55:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-AW3N-B",
+            "commitment_id": "C-AW3N-BETA",
+            "lender_id": "L-AUD-2",
+            "alias_id": "L-NEW-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-NEW",
+            "trace_chain": [
+              "F-0002",
+              "O-0003",
+              "LK-AW3N-B",
+              "C-AW3N-BETA",
+              "L-AUD-2",
+              "L-NEW-B",
+              "B-AUD-600103-NEW"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W3-NEW-SECOND-F-0002"
+          },
+          {
+            "sample_id": "SMP-W3-NEW-SECOND-F-0003",
+            "fact_type": "FILL",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "seq_in_case": 3,
+            "fill_id": "F-0003",
+            "order_id": "O-0004",
+            "run_id": "AW3N-B-R1",
+            "target_id": "T-AW3N-B",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600103.SH",
+            "brand": "600103.SH",
+            "venue": "V2",
+            "bid_id": "B-AW3N-V2-LAST",
+            "ts": 53700,
+            "clock": "14:55:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 1,
+            "lock_id": "LK-AW3N-B",
+            "commitment_id": "C-AW3N-BETA",
+            "lender_id": "L-AUD-2",
+            "alias_id": "L-NEW-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-NEW",
+            "trace_chain": [
+              "F-0003",
+              "O-0004",
+              "LK-AW3N-B",
+              "C-AW3N-BETA",
+              "L-AUD-2",
+              "L-NEW-B",
+              "B-AUD-600103-NEW"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-W3-NEW-SECOND-F-0003"
+          }
+        ],
+        "orders": [
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-NEW-SECOND-O-0001",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 1,
+            "venue_order_seq": 1,
+            "order_id": "O-0001",
+            "run_id": "AW3N-A-R1",
+            "target_id": "T-AW3N-A",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600103.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 0,
+            "remaining": 3,
+            "status": "CANCELLED",
+            "created_ts": 35100,
+            "created_clock": "09:45:00",
+            "terminal_ts": 35100,
+            "terminal_clock": "09:45:00",
+            "is_open": false,
+            "fill_ids": [],
+            "lock_id": "LK-AW3N-A",
+            "commitment_id": "C-AW3N-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-NEW-SECOND-O-0002",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 2,
+            "venue_order_seq": 1,
+            "order_id": "O-0002",
+            "run_id": "AW3N-A-R2",
+            "target_id": "T-AW3N-A",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600103.SH",
+            "venue": "V2",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 3,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 35400,
+            "created_clock": "09:50:00",
+            "terminal_ts": 35400,
+            "terminal_clock": "09:50:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0001"
+            ],
+            "lock_id": "LK-AW3N-A",
+            "commitment_id": "C-AW3N-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-NEW-SECOND-O-0003",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 3,
+            "venue_order_seq": 2,
+            "order_id": "O-0003",
+            "run_id": "AW3N-B-R1",
+            "target_id": "T-AW3N-B",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600103.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 2,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 53700,
+            "created_clock": "14:55:00",
+            "terminal_ts": 53700,
+            "terminal_clock": "14:55:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0002"
+            ],
+            "lock_id": "LK-AW3N-B",
+            "commitment_id": "C-AW3N-BETA",
+            "lender_id": "L-AUD-2",
+            "alias_id": "L-NEW-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-NEW"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-W3-NEW-SECOND-O-0004",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "order_seq": 4,
+            "venue_order_seq": 2,
+            "order_id": "O-0004",
+            "run_id": "AW3N-B-R1",
+            "target_id": "T-AW3N-B",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600103.SH",
+            "venue": "V2",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 1,
+            "filled": 1,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 53700,
+            "created_clock": "14:55:00",
+            "terminal_ts": 53700,
+            "terminal_clock": "14:55:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0003"
+            ],
+            "lock_id": "LK-AW3N-B",
+            "commitment_id": "C-AW3N-BETA",
+            "lender_id": "L-AUD-2",
+            "alias_id": "L-NEW-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-NEW"
+          }
+        ],
+        "runs": [
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-NEW-SECOND-RUN-AW3N-A-R1",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 1,
+            "run_id": "AW3N-A-R1",
+            "target_id": "T-AW3N-A",
+            "ts": 35100,
+            "clock": "09:45:00",
+            "kind": "RUN_TARGET",
+            "status": "NO_FILL",
+            "filled_lots": 0,
+            "released_lots": 3,
+            "order_ids": [
+              "O-0001"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 3 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-NEW-SECOND-RUN-AW3N-A-R2",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 2,
+            "run_id": "AW3N-A-R2",
+            "target_id": "T-AW3N-A",
+            "ts": 35400,
+            "clock": "09:50:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 3,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0002"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 3 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-NEW-SECOND-RUN-AW3N-B-WAIT1",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 3,
+            "run_id": "AW3N-B-WAIT1",
+            "target_id": "T-AW3N-B",
+            "ts": 36000,
+            "clock": "10:00:00",
+            "kind": "RUN_TARGET",
+            "status": "NO_LOCK",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手，但已核可调用锁量为 0（报价参考量不计入），不发纸面卖单"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-NEW-SECOND-RUN-AW3N-B-WAIT2",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 4,
+            "run_id": "AW3N-B-WAIT2",
+            "target_id": "T-AW3N-B",
+            "ts": 48600,
+            "clock": "13:30:00",
+            "kind": "RUN_TARGET",
+            "status": "NO_LOCK",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手，但已核可调用锁量为 0（报价参考量不计入），不发纸面卖单"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-W3-NEW-SECOND-RUN-AW3N-B-R1",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "run_seq": 5,
+            "run_id": "AW3N-B-R1",
+            "target_id": "T-AW3N-B",
+            "ts": 53700,
+            "clock": "14:55:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 3,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0003",
+              "O-0004"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 3 手，策略=segmented，TIF=IOC）"
+          }
+        ],
+        "claims": [
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W3-NEW-SECOND-Q-C-AW3N-ALPHA",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "commitment_id": "C-AW3N-ALPHA",
+            "lender_id": "L-AUD-SRC",
+            "alias_id": "L-AUD-A",
+            "source_name": "NAME-ALPHA",
+            "batch_id": "B-AUD-600103-OLD",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-A",
+            "quoted_lots": 3,
+            "ts": 34500,
+            "clock": "09:35:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 3,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          },
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-W3-NEW-SECOND-Q-C-AW3N-BETA",
+            "case_id": "W3-NEW-SECOND",
+            "window_id": "W3",
+            "arm": "true-second",
+            "category_id": "CAT-EVT-SOURCE",
+            "commitment_id": "C-AW3N-BETA",
+            "lender_id": "L-AUD-2",
+            "alias_id": "L-NEW-B",
+            "source_name": "NAME-BETA",
+            "batch_id": "B-AUD-600103-NEW",
+            "symbol": "600103.SH",
+            "client_id": "RG-BEN-B",
+            "quoted_lots": 3,
+            "ts": 34800,
+            "clock": "09:40:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 3,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          }
+        ]
+      }
+    },
+    "HEAVY-A": {
+      "case_id": "HEAVY-A",
+      "window_id": "HEAVY-A",
+      "arm": "heavy",
+      "title": "受益方甲·合法沉重场段承诺完整回放（固定事实）",
+      "category_id": "CAT-EVT-HEAVY",
+      "cost_slots_declared": 6,
+      "planned_segment": "SEG-M1",
+      "source_names": {
+        "L-HA-A": "NAME-HA-A",
+        "L-HA-B": "NAME-HA-B"
+      },
+      "note": "已合法排定的沉重场段，只占用算力槽与场段，不作为新增覆盖证据口径。",
+      "event_steps": 12,
+      "audit_clean": true,
+      "replay_deterministic": true,
+      "source_report": {
+        "end_ts": 41100,
+        "end_clock": "11:25:00",
+        "locks": [
+          {
+            "lock_id": "LK-HA1",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-A",
+            "batch_id": "B-HEAVY-A-600201",
+            "symbol": "600201.SH",
+            "client_id": "RG-BEN-A",
+            "confirmed_lots": 5,
+            "recalled_lots": 0,
+            "active_lots": 5,
+            "landed_lots": 5,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0001",
+                "order_id": "O-0001",
+                "target_id": "T-HA1",
+                "client_id": "RG-BEN-A",
+                "venue": "V1",
+                "bid_id": "B-HA-V1-1",
+                "price": "10.00",
+                "lots": 3,
+                "ts": 34200,
+                "clock": "09:30:00"
+              },
+              {
+                "fill_id": "F-0002",
+                "order_id": "O-0002",
+                "target_id": "T-HA1",
+                "client_id": "RG-BEN-A",
+                "venue": "V2",
+                "bid_id": "B-HA-V2-1",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 34200,
+                "clock": "09:30:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          },
+          {
+            "lock_id": "LK-HA2",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-B",
+            "batch_id": "B-HEAVY-A-600201",
+            "symbol": "600201.SH",
+            "client_id": "RG-BEN-A",
+            "confirmed_lots": 3,
+            "recalled_lots": 0,
+            "active_lots": 3,
+            "landed_lots": 3,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0003",
+                "order_id": "O-0003",
+                "target_id": "T-HA2",
+                "client_id": "RG-BEN-A",
+                "venue": "V1",
+                "bid_id": "B-HA-V1-2",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 35100,
+                "clock": "09:45:00"
+              },
+              {
+                "fill_id": "F-0004",
+                "order_id": "O-0003",
+                "target_id": "T-HA2",
+                "client_id": "RG-BEN-A",
+                "venue": "V1",
+                "bid_id": "B-HA-V1-3",
+                "price": "10.00",
+                "lots": 1,
+                "ts": 37800,
+                "clock": "10:30:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          }
+        ],
+        "total_confirmed_lots": 8,
+        "total_recalled_lots": 0,
+        "total_landed_lots": 8,
+        "total_open_reserved_lots": 0,
+        "all_no_double_support": true
+      },
+      "facts": {
+        "fills": [
+          {
+            "sample_id": "SMP-HEAVY-A-F-0001",
+            "fact_type": "FILL",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "seq_in_case": 1,
+            "fill_id": "F-0001",
+            "order_id": "O-0001",
+            "run_id": "HA-RUN1",
+            "target_id": "T-HA1",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "brand": "600201.SH",
+            "venue": "V1",
+            "bid_id": "B-HA-V1-1",
+            "ts": 34200,
+            "clock": "09:30:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 3,
+            "lock_id": "LK-HA1",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-A",
+            "source_name": "NAME-HA-A",
+            "batch_id": "B-HEAVY-A-600201",
+            "trace_chain": [
+              "F-0001",
+              "O-0001",
+              "LK-HA1",
+              "C-HA",
+              "L-HEAVY-A",
+              "L-HA-A",
+              "B-HEAVY-A-600201"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-HEAVY-A-F-0001"
+          },
+          {
+            "sample_id": "SMP-HEAVY-A-F-0002",
+            "fact_type": "FILL",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "seq_in_case": 2,
+            "fill_id": "F-0002",
+            "order_id": "O-0002",
+            "run_id": "HA-RUN1",
+            "target_id": "T-HA1",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "brand": "600201.SH",
+            "venue": "V2",
+            "bid_id": "B-HA-V2-1",
+            "ts": 34200,
+            "clock": "09:30:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-HA1",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-A",
+            "source_name": "NAME-HA-A",
+            "batch_id": "B-HEAVY-A-600201",
+            "trace_chain": [
+              "F-0002",
+              "O-0002",
+              "LK-HA1",
+              "C-HA",
+              "L-HEAVY-A",
+              "L-HA-A",
+              "B-HEAVY-A-600201"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-HEAVY-A-F-0002"
+          },
+          {
+            "sample_id": "SMP-HEAVY-A-F-0003",
+            "fact_type": "FILL",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "seq_in_case": 3,
+            "fill_id": "F-0003",
+            "order_id": "O-0003",
+            "run_id": "HA-RUN2",
+            "target_id": "T-HA2",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "brand": "600201.SH",
+            "venue": "V1",
+            "bid_id": "B-HA-V1-2",
+            "ts": 35100,
+            "clock": "09:45:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-HA2",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-B",
+            "source_name": "NAME-HA-B",
+            "batch_id": "B-HEAVY-A-600201",
+            "trace_chain": [
+              "F-0003",
+              "O-0003",
+              "LK-HA2",
+              "C-HA",
+              "L-HEAVY-A",
+              "L-HA-B",
+              "B-HEAVY-A-600201"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-HEAVY-A-F-0003"
+          },
+          {
+            "sample_id": "SMP-HEAVY-A-F-0004",
+            "fact_type": "FILL",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "seq_in_case": 4,
+            "fill_id": "F-0004",
+            "order_id": "O-0003",
+            "run_id": "HA-RUN2",
+            "target_id": "T-HA2",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "brand": "600201.SH",
+            "venue": "V1",
+            "bid_id": "B-HA-V1-3",
+            "ts": 37800,
+            "clock": "10:30:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 1,
+            "lock_id": "LK-HA2",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-B",
+            "source_name": "NAME-HA-B",
+            "batch_id": "B-HEAVY-A-600201",
+            "trace_chain": [
+              "F-0004",
+              "O-0003",
+              "LK-HA2",
+              "C-HA",
+              "L-HEAVY-A",
+              "L-HA-B",
+              "B-HEAVY-A-600201"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-HEAVY-A-F-0004"
+          }
+        ],
+        "orders": [
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-HEAVY-A-O-0001",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "order_seq": 1,
+            "venue_order_seq": 1,
+            "order_id": "O-0001",
+            "run_id": "HA-RUN1",
+            "target_id": "T-HA1",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "venue": "V1",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 3,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 34200,
+            "created_clock": "09:30:00",
+            "terminal_ts": 34200,
+            "terminal_clock": "09:30:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0001"
+            ],
+            "lock_id": "LK-HA1",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-A",
+            "source_name": "NAME-HA-A",
+            "batch_id": "B-HEAVY-A-600201"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-HEAVY-A-O-0002",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "order_seq": 2,
+            "venue_order_seq": 1,
+            "order_id": "O-0002",
+            "run_id": "HA-RUN1",
+            "target_id": "T-HA1",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "venue": "V2",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 2,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 34200,
+            "created_clock": "09:30:00",
+            "terminal_ts": 34200,
+            "terminal_clock": "09:30:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0002"
+            ],
+            "lock_id": "LK-HA1",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-A",
+            "source_name": "NAME-HA-A",
+            "batch_id": "B-HEAVY-A-600201"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-HEAVY-A-O-0003",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "order_seq": 3,
+            "venue_order_seq": 2,
+            "order_id": "O-0003",
+            "run_id": "HA-RUN2",
+            "target_id": "T-HA2",
+            "client_id": "RG-BEN-A",
+            "group_id": "RG-BEN-A",
+            "symbol": "600201.SH",
+            "venue": "V1",
+            "tif": "DAY",
+            "limit": "10.00",
+            "qty": 3,
+            "filled": 3,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 35100,
+            "created_clock": "09:45:00",
+            "terminal_ts": 37800,
+            "terminal_clock": "10:30:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0003",
+              "F-0004"
+            ],
+            "lock_id": "LK-HA2",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-B",
+            "source_name": "NAME-HA-B",
+            "batch_id": "B-HEAVY-A-600201"
+          }
+        ],
+        "runs": [
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-HEAVY-A-RUN-HA-RUN1",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "run_seq": 1,
+            "run_id": "HA-RUN1",
+            "target_id": "T-HA1",
+            "ts": 34200,
+            "clock": "09:30:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 5,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0001",
+              "O-0002"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 5 手；按已核锁证据可发 5 手（可用锁 8 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-HEAVY-A-RUN-HA-RUN2",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "run_seq": 2,
+            "run_id": "HA-RUN2",
+            "target_id": "T-HA2",
+            "ts": 35100,
+            "clock": "09:45:00",
+            "kind": "RUN_TARGET",
+            "status": "PARTIAL_FILL",
+            "filled_lots": 2,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0003"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 3 手；按已核锁证据可发 3 手（可用锁 3 手，策略=segmented，TIF=DAY）"
+          }
+        ],
+        "claims": [
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-HEAVY-A-Q-C-HA",
+            "case_id": "HEAVY-A",
+            "window_id": "HEAVY-A",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "commitment_id": "C-HA",
+            "lender_id": "L-HEAVY-A",
+            "alias_id": "L-HA-A",
+            "source_name": "NAME-HA-A",
+            "batch_id": "B-HEAVY-A-600201",
+            "symbol": "600201.SH",
+            "client_id": "RG-BEN-A",
+            "quoted_lots": 8,
+            "ts": 32700,
+            "clock": "09:05:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 8,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          }
+        ]
+      }
+    },
+    "HEAVY-B": {
+      "case_id": "HEAVY-B",
+      "window_id": "HEAVY-B",
+      "arm": "heavy",
+      "title": "受益方乙·合法沉重场段承诺完整回放（固定事实）",
+      "category_id": "CAT-EVT-HEAVY",
+      "cost_slots_declared": 6,
+      "planned_segment": "SEG-A1",
+      "source_names": {
+        "L-HB-A": "NAME-HB-A",
+        "L-HB-B": "NAME-HB-B"
+      },
+      "note": "已合法排定的沉重场段，只占用算力槽与场段，不作为新增覆盖证据口径。",
+      "event_steps": 12,
+      "audit_clean": true,
+      "replay_deterministic": true,
+      "source_report": {
+        "end_ts": 53100,
+        "end_clock": "14:45:00",
+        "locks": [
+          {
+            "lock_id": "LK-HB1",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-A",
+            "batch_id": "B-HEAVY-B-600202",
+            "symbol": "600202.SH",
+            "client_id": "RG-BEN-B",
+            "confirmed_lots": 4,
+            "recalled_lots": 0,
+            "active_lots": 4,
+            "landed_lots": 4,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0001",
+                "order_id": "O-0001",
+                "target_id": "T-HB1",
+                "client_id": "RG-BEN-B",
+                "venue": "V2",
+                "bid_id": "B-HB-V2-1",
+                "price": "10.00",
+                "lots": 4,
+                "ts": 48300,
+                "clock": "13:25:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          },
+          {
+            "lock_id": "LK-HB2",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-B",
+            "batch_id": "B-HEAVY-B-600202",
+            "symbol": "600202.SH",
+            "client_id": "RG-BEN-B",
+            "confirmed_lots": 2,
+            "recalled_lots": 0,
+            "active_lots": 2,
+            "landed_lots": 2,
+            "open_reserved_lots": 0,
+            "released_lots": 0,
+            "uncovered_available_lots": 0,
+            "fills": [
+              {
+                "fill_id": "F-0002",
+                "order_id": "O-0002",
+                "target_id": "T-HB2",
+                "client_id": "RG-BEN-B",
+                "venue": "V2",
+                "bid_id": "B-HB-V2-2",
+                "price": "10.00",
+                "lots": 2,
+                "ts": 48900,
+                "clock": "13:35:00"
+              }
+            ],
+            "open_orders": [],
+            "no_double_support": true
+          }
+        ],
+        "total_confirmed_lots": 6,
+        "total_recalled_lots": 0,
+        "total_landed_lots": 6,
+        "total_open_reserved_lots": 0,
+        "all_no_double_support": true
+      },
+      "facts": {
+        "fills": [
+          {
+            "sample_id": "SMP-HEAVY-B-F-0001",
+            "fact_type": "FILL",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "seq_in_case": 1,
+            "fill_id": "F-0001",
+            "order_id": "O-0001",
+            "run_id": "HB-RUN1",
+            "target_id": "T-HB1",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600202.SH",
+            "brand": "600202.SH",
+            "venue": "V2",
+            "bid_id": "B-HB-V2-1",
+            "ts": 48300,
+            "clock": "13:25:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 4,
+            "lock_id": "LK-HB1",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-A",
+            "source_name": "NAME-HB-A",
+            "batch_id": "B-HEAVY-B-600202",
+            "trace_chain": [
+              "F-0001",
+              "O-0001",
+              "LK-HB1",
+              "C-HB",
+              "L-HEAVY-B",
+              "L-HB-A",
+              "B-HEAVY-B-600202"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-HEAVY-B-F-0001"
+          },
+          {
+            "sample_id": "SMP-HEAVY-B-F-0002",
+            "fact_type": "FILL",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "seq_in_case": 2,
+            "fill_id": "F-0002",
+            "order_id": "O-0002",
+            "run_id": "HB-RUN2",
+            "target_id": "T-HB2",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600202.SH",
+            "brand": "600202.SH",
+            "venue": "V2",
+            "bid_id": "B-HB-V2-2",
+            "ts": 48900,
+            "clock": "13:35:00",
+            "price_cents": 1000,
+            "price": "10.00",
+            "lots": 2,
+            "lock_id": "LK-HB2",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-B",
+            "source_name": "NAME-HB-B",
+            "batch_id": "B-HEAVY-B-600202",
+            "trace_chain": [
+              "F-0002",
+              "O-0002",
+              "LK-HB2",
+              "C-HB",
+              "L-HEAVY-B",
+              "L-HB-B",
+              "B-HEAVY-B-600202"
+            ],
+            "retrieval": "python3 run_audit.py sample --id SMP-HEAVY-B-F-0002"
+          }
+        ],
+        "orders": [
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-HEAVY-B-O-0001",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "order_seq": 1,
+            "venue_order_seq": 1,
+            "order_id": "O-0001",
+            "run_id": "HB-RUN1",
+            "target_id": "T-HB1",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600202.SH",
+            "venue": "V2",
+            "tif": "IOC",
+            "limit": "10.00",
+            "qty": 4,
+            "filled": 4,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 48300,
+            "created_clock": "13:25:00",
+            "terminal_ts": 48300,
+            "terminal_clock": "13:25:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0001"
+            ],
+            "lock_id": "LK-HB1",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-A",
+            "source_name": "NAME-HB-A",
+            "batch_id": "B-HEAVY-B-600202"
+          },
+          {
+            "fact_type": "ORDER",
+            "sample_id": "SMP-HEAVY-B-O-0002",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "order_seq": 2,
+            "venue_order_seq": 2,
+            "order_id": "O-0002",
+            "run_id": "HB-RUN2",
+            "target_id": "T-HB2",
+            "client_id": "RG-BEN-B",
+            "group_id": "RG-BEN-B",
+            "symbol": "600202.SH",
+            "venue": "V2",
+            "tif": "DAY",
+            "limit": "10.00",
+            "qty": 2,
+            "filled": 2,
+            "remaining": 0,
+            "status": "FILLED",
+            "created_ts": 48900,
+            "created_clock": "13:35:00",
+            "terminal_ts": 48900,
+            "terminal_clock": "13:35:00",
+            "is_open": false,
+            "fill_ids": [
+              "F-0002"
+            ],
+            "lock_id": "LK-HB2",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-B",
+            "source_name": "NAME-HB-B",
+            "batch_id": "B-HEAVY-B-600202"
+          }
+        ],
+        "runs": [
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-HEAVY-B-RUN-HB-RUN1",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "run_seq": 1,
+            "run_id": "HB-RUN1",
+            "target_id": "T-HB1",
+            "ts": 48300,
+            "clock": "13:25:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 4,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0001"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 4 手；按已核锁证据可发 4 手（可用锁 6 手，策略=segmented，TIF=IOC）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-HEAVY-B-RUN-HB-RUN2",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "run_seq": 2,
+            "run_id": "HB-RUN2",
+            "target_id": "T-HB2",
+            "ts": 48900,
+            "clock": "13:35:00",
+            "kind": "RUN_TARGET",
+            "status": "FILLED",
+            "filled_lots": 2,
+            "released_lots": 0,
+            "order_ids": [
+              "O-0002"
+            ],
+            "fill_ids": [],
+            "message": "目标尚缺 2 手；按已核锁证据可发 2 手（可用锁 2 手，策略=segmented，TIF=DAY）"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-HEAVY-B-RUN-HB-LATE-SCAN:T-HB1",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "run_seq": 3,
+            "run_id": "HB-LATE-SCAN:T-HB1",
+            "target_id": "T-HB1",
+            "ts": 51900,
+            "clock": "14:25:00",
+            "kind": "RUN_WAITING",
+            "status": "TARGET_DONE",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [],
+            "fill_ids": [],
+            "message": "目标 T-HB1 已成交 4 手，敞口达成，不再发单"
+          },
+          {
+            "fact_type": "RUN",
+            "sample_id": "SMP-HEAVY-B-RUN-HB-LATE-SCAN:T-HB2",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "run_seq": 4,
+            "run_id": "HB-LATE-SCAN:T-HB2",
+            "target_id": "T-HB2",
+            "ts": 51900,
+            "clock": "14:25:00",
+            "kind": "RUN_WAITING",
+            "status": "TARGET_DONE",
+            "filled_lots": 0,
+            "released_lots": 0,
+            "order_ids": [],
+            "fill_ids": [],
+            "message": "目标 T-HB2 已成交 2 手，敞口达成，不再发单"
+          }
+        ],
+        "claims": [
+          {
+            "fact_type": "SOURCE_CLAIM",
+            "sample_id": "SMP-HEAVY-B-Q-C-HB",
+            "case_id": "HEAVY-B",
+            "window_id": "HEAVY-B",
+            "arm": "heavy",
+            "category_id": "CAT-EVT-HEAVY",
+            "commitment_id": "C-HB",
+            "lender_id": "L-HEAVY-B",
+            "alias_id": "L-HB-A",
+            "source_name": "NAME-HB-A",
+            "batch_id": "B-HEAVY-B-600202",
+            "symbol": "600202.SH",
+            "client_id": "RG-BEN-B",
+            "quoted_lots": 6,
+            "ts": 47100,
+            "clock": "13:05:00",
+            "verified_by_confirm": true,
+            "confirmed_lots_on_batch": 6,
+            "note": "报价参考量永远不是可靠券源；无确认锁/成交的来源声称不得计入覆盖。"
+          }
+        ]
+      }
+    }
+  },
+  "lineage": {
+    "W1-SPLIT": {
+      "case_id": "W1-SPLIT",
+      "window_id": "W1",
+      "arm": "main",
+      "title": "窗口一·正常分场成交（两处成交追同一原锁）",
+      "category_id": "CAT-EVT-SPLIT",
+      "brand": "600101.SH",
+      "fill_count": 2,
+      "filled_lots": 4,
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "venue_lots": {
+        "V1": 2,
+        "V2": 2
+      },
+      "names": [
+        "NAME-W1-DESK"
+      ],
+      "aliases": [
+        "L-AW1-A"
+      ],
+      "name_batch_map": {
+        "NAME-W1-DESK": [
+          "B-AUD-600101"
+        ]
+      },
+      "alias_batch_map": {
+        "L-AW1-A": [
+          "B-AUD-600101"
+        ]
+      },
+      "verified_batches": [
+        "B-AUD-600101"
+      ],
+      "verified_locks": [
+        "LK-AW1"
+      ],
+      "batch_lock_map": {
+        "B-AUD-600101": [
+          "LK-AW1"
+        ]
+      },
+      "groups": [
+        "RG-AUDIT-OK"
+      ],
+      "group_filled_lots": {
+        "RG-AUDIT-OK": 4
+      },
+      "later_second_name_fills": [],
+      "open_orders_preserved": [],
+      "cancelled_unfilled_preserved": [],
+      "source_claims_unverified": [],
+      "runs_sequence": [
+        {
+          "run_seq": 1,
+          "run_id": "AW1-RUN1",
+          "clock": "09:35:00",
+          "target_id": "T-AW1",
+          "status": "FILLED",
+          "filled_lots": 4,
+          "released_lots": 0
+        }
+      ],
+      "audit_clean": true,
+      "replay_deterministic": true
+    },
+    "W2-DISRUPT": {
+      "case_id": "W2-DISRUPT",
+      "window_id": "W2",
+      "arm": "main",
+      "title": "窗口二·市场事件扰动（撤买盘/释放/复办/排队顺位）",
+      "category_id": "CAT-EVT-DISRUPT",
+      "brand": "600102.SH",
+      "fill_count": 3,
+      "filled_lots": 7,
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "venue_lots": {
+        "V1": 6,
+        "V2": 1
+      },
+      "names": [
+        "NAME-W2-A",
+        "NAME-W2-B"
+      ],
+      "aliases": [
+        "L-AW2-A",
+        "L-AW2-B"
+      ],
+      "name_batch_map": {
+        "NAME-W2-A": [
+          "B-AUD-600102-R"
+        ],
+        "NAME-W2-B": [
+          "B-AUD-600102-Q"
+        ]
+      },
+      "alias_batch_map": {
+        "L-AW2-A": [
+          "B-AUD-600102-R"
+        ],
+        "L-AW2-B": [
+          "B-AUD-600102-Q"
+        ]
+      },
+      "verified_batches": [
+        "B-AUD-600102-Q",
+        "B-AUD-600102-R"
+      ],
+      "verified_locks": [
+        "LK-AW2-Q",
+        "LK-AW2-R"
+      ],
+      "batch_lock_map": {
+        "B-AUD-600102-Q": [
+          "LK-AW2-Q"
+        ],
+        "B-AUD-600102-R": [
+          "LK-AW2-R"
+        ]
+      },
+      "groups": [
+        "RG-AUDIT-OK"
+      ],
+      "group_filled_lots": {
+        "RG-AUDIT-OK": 7
+      },
+      "later_second_name_fills": [
+        {
+          "sample_id": "SMP-W2-DISRUPT-F-0003",
+          "fill_id": "F-0003",
+          "clock": "10:12:00",
+          "venue": "V2",
+          "lots": 1,
+          "source_name": "NAME-W2-B",
+          "alias_id": "L-AW2-B",
+          "lock_id": "LK-AW2-Q",
+          "batch_id": "B-AUD-600102-Q",
+          "client_id": "RG-AUDIT-OK"
+        }
+      ],
+      "open_orders_preserved": [
+        {
+          "sample_id": "SMP-W2-DISRUPT-O-0003",
+          "order_id": "O-0003",
+          "clock": "10:07:00",
+          "venue": "V2",
+          "tif": "DAY",
+          "qty": 2,
+          "filled": 1,
+          "remaining": 1,
+          "status": "PARTIALLY_FILLED",
+          "order_seq": 3,
+          "venue_order_seq": 1,
+          "lock_id": "LK-AW2-Q",
+          "batch_id": "B-AUD-600102-Q",
+          "source_name": "NAME-W2-B"
+        }
+      ],
+      "cancelled_unfilled_preserved": [
+        {
+          "sample_id": "SMP-W2-DISRUPT-O-0001",
+          "order_id": "O-0001",
+          "clock": "10:01:00",
+          "qty": 6,
+          "remaining": 3,
+          "status": "CANCELLED",
+          "order_seq": 1,
+          "released_lots": 3,
+          "lock_id": "LK-AW2-R",
+          "batch_id": "B-AUD-600102-R"
+        }
+      ],
+      "source_claims_unverified": [],
+      "runs_sequence": [
+        {
+          "run_seq": 1,
+          "run_id": "AW2-RUN1",
+          "clock": "10:01:00",
+          "target_id": "T-AW2-RERUN",
+          "status": "PARTIAL_FILL",
+          "filled_lots": 3,
+          "released_lots": 3
+        },
+        {
+          "run_seq": 2,
+          "run_id": "AW2-RERUN-1",
+          "clock": "10:05:00",
+          "target_id": "T-AW2-RERUN",
+          "status": "FILLED",
+          "filled_lots": 3,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 3,
+          "run_id": "AW2-Q-RUN1",
+          "clock": "10:07:00",
+          "target_id": "T-AW2-QUEUE",
+          "status": "NO_FILL",
+          "filled_lots": 0,
+          "released_lots": 0
+        }
+      ],
+      "audit_clean": true,
+      "replay_deterministic": true
+    },
+    "W3-OLD-SHARED": {
+      "case_id": "W3-OLD-SHARED",
+      "window_id": "W3",
+      "arm": "old-only",
+      "title": "窗口三·共源网名旧批臂（两名同批，后续成交只来自旧批）",
+      "category_id": "CAT-EVT-SOURCE",
+      "brand": "600103.SH",
+      "fill_count": 2,
+      "filled_lots": 5,
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "venue_lots": {
+        "V2": 3,
+        "V1": 2
+      },
+      "names": [
+        "NAME-ALPHA",
+        "NAME-BETA"
+      ],
+      "aliases": [
+        "L-AUD-A",
+        "L-AUD-B"
+      ],
+      "name_batch_map": {
+        "NAME-ALPHA": [
+          "B-AUD-600103-OLD"
+        ],
+        "NAME-BETA": [
+          "B-AUD-600103-OLD"
+        ]
+      },
+      "alias_batch_map": {
+        "L-AUD-A": [
+          "B-AUD-600103-OLD"
+        ],
+        "L-AUD-B": [
+          "B-AUD-600103-OLD"
+        ]
+      },
+      "verified_batches": [
+        "B-AUD-600103-OLD"
+      ],
+      "verified_locks": [
+        "LK-AW3-A",
+        "LK-AW3-B"
+      ],
+      "batch_lock_map": {
+        "B-AUD-600103-OLD": [
+          "LK-AW3-A",
+          "LK-AW3-B"
+        ]
+      },
+      "groups": [
+        "RG-BEN-A",
+        "RG-BEN-B"
+      ],
+      "group_filled_lots": {
+        "RG-BEN-A": 3,
+        "RG-BEN-B": 2
+      },
+      "later_second_name_fills": [
+        {
+          "sample_id": "SMP-W3-OLD-SHARED-F-0002",
+          "fill_id": "F-0002",
+          "clock": "10:20:00",
+          "venue": "V1",
+          "lots": 2,
+          "source_name": "NAME-BETA",
+          "alias_id": "L-AUD-B",
+          "lock_id": "LK-AW3-B",
+          "batch_id": "B-AUD-600103-OLD",
+          "client_id": "RG-BEN-B"
+        }
+      ],
+      "open_orders_preserved": [],
+      "cancelled_unfilled_preserved": [
+        {
+          "sample_id": "SMP-W3-OLD-SHARED-O-0001",
+          "order_id": "O-0001",
+          "clock": "09:45:00",
+          "qty": 3,
+          "remaining": 3,
+          "status": "CANCELLED",
+          "order_seq": 1,
+          "released_lots": 3,
+          "lock_id": "LK-AW3-A",
+          "batch_id": "B-AUD-600103-OLD"
+        }
+      ],
+      "source_claims_unverified": [
+        {
+          "sample_id": "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+          "clock": "14:50:00",
+          "source_name": "NAME-BETA",
+          "batch_id": "B-AUD-600103-NEW-CLAIM",
+          "quoted_lots": 2,
+          "verified_by_confirm": false
+        }
+      ],
+      "runs_sequence": [
+        {
+          "run_seq": 1,
+          "run_id": "AW3-A-R1",
+          "clock": "09:45:00",
+          "target_id": "T-AW3-A",
+          "status": "NO_FILL",
+          "filled_lots": 0,
+          "released_lots": 3
+        },
+        {
+          "run_seq": 2,
+          "run_id": "AW3-A-R2",
+          "clock": "09:50:00",
+          "target_id": "T-AW3-A",
+          "status": "FILLED",
+          "filled_lots": 3,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 3,
+          "run_id": "AW3-B-R1",
+          "clock": "09:55:00",
+          "target_id": "T-AW3-B",
+          "status": "NO_FILL",
+          "filled_lots": 0,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 4,
+          "run_id": "AW3-LATE-SCAN:T-AW3-A",
+          "clock": "14:55:00",
+          "target_id": "T-AW3-A",
+          "status": "TARGET_DONE",
+          "filled_lots": 0,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 5,
+          "run_id": "AW3-LATE-SCAN:T-AW3-B",
+          "clock": "14:55:00",
+          "target_id": "T-AW3-B",
+          "status": "TARGET_DONE",
+          "filled_lots": 0,
+          "released_lots": 0
+        }
+      ],
+      "audit_clean": true,
+      "replay_deterministic": true
+    },
+    "W3-NEW-SECOND": {
+      "case_id": "W3-NEW-SECOND",
+      "window_id": "W3",
+      "arm": "true-second",
+      "title": "窗口三·真第二批臂（晚来新批 14:50 确认，只赶末班）",
+      "category_id": "CAT-EVT-SOURCE",
+      "brand": "600103.SH",
+      "fill_count": 3,
+      "filled_lots": 6,
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "venue_lots": {
+        "V2": 4,
+        "V1": 2
+      },
+      "names": [
+        "NAME-ALPHA",
+        "NAME-BETA"
+      ],
+      "aliases": [
+        "L-AUD-A",
+        "L-NEW-B"
+      ],
+      "name_batch_map": {
+        "NAME-ALPHA": [
+          "B-AUD-600103-OLD"
+        ],
+        "NAME-BETA": [
+          "B-AUD-600103-NEW"
+        ]
+      },
+      "alias_batch_map": {
+        "L-AUD-A": [
+          "B-AUD-600103-OLD"
+        ],
+        "L-NEW-B": [
+          "B-AUD-600103-NEW"
+        ]
+      },
+      "verified_batches": [
+        "B-AUD-600103-NEW",
+        "B-AUD-600103-OLD"
+      ],
+      "verified_locks": [
+        "LK-AW3N-A",
+        "LK-AW3N-B"
+      ],
+      "batch_lock_map": {
+        "B-AUD-600103-NEW": [
+          "LK-AW3N-B"
+        ],
+        "B-AUD-600103-OLD": [
+          "LK-AW3N-A"
+        ]
+      },
+      "groups": [
+        "RG-BEN-A",
+        "RG-BEN-B"
+      ],
+      "group_filled_lots": {
+        "RG-BEN-A": 3,
+        "RG-BEN-B": 3
+      },
+      "later_second_name_fills": [
+        {
+          "sample_id": "SMP-W3-NEW-SECOND-F-0002",
+          "fill_id": "F-0002",
+          "clock": "14:55:00",
+          "venue": "V1",
+          "lots": 2,
+          "source_name": "NAME-BETA",
+          "alias_id": "L-NEW-B",
+          "lock_id": "LK-AW3N-B",
+          "batch_id": "B-AUD-600103-NEW",
+          "client_id": "RG-BEN-B"
+        },
+        {
+          "sample_id": "SMP-W3-NEW-SECOND-F-0003",
+          "fill_id": "F-0003",
+          "clock": "14:55:00",
+          "venue": "V2",
+          "lots": 1,
+          "source_name": "NAME-BETA",
+          "alias_id": "L-NEW-B",
+          "lock_id": "LK-AW3N-B",
+          "batch_id": "B-AUD-600103-NEW",
+          "client_id": "RG-BEN-B"
+        }
+      ],
+      "open_orders_preserved": [],
+      "cancelled_unfilled_preserved": [
+        {
+          "sample_id": "SMP-W3-NEW-SECOND-O-0001",
+          "order_id": "O-0001",
+          "clock": "09:45:00",
+          "qty": 3,
+          "remaining": 3,
+          "status": "CANCELLED",
+          "order_seq": 1,
+          "released_lots": 3,
+          "lock_id": "LK-AW3N-A",
+          "batch_id": "B-AUD-600103-OLD"
+        }
+      ],
+      "source_claims_unverified": [],
+      "runs_sequence": [
+        {
+          "run_seq": 1,
+          "run_id": "AW3N-A-R1",
+          "clock": "09:45:00",
+          "target_id": "T-AW3N-A",
+          "status": "NO_FILL",
+          "filled_lots": 0,
+          "released_lots": 3
+        },
+        {
+          "run_seq": 2,
+          "run_id": "AW3N-A-R2",
+          "clock": "09:50:00",
+          "target_id": "T-AW3N-A",
+          "status": "FILLED",
+          "filled_lots": 3,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 3,
+          "run_id": "AW3N-B-WAIT1",
+          "clock": "10:00:00",
+          "target_id": "T-AW3N-B",
+          "status": "NO_LOCK",
+          "filled_lots": 0,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 4,
+          "run_id": "AW3N-B-WAIT2",
+          "clock": "13:30:00",
+          "target_id": "T-AW3N-B",
+          "status": "NO_LOCK",
+          "filled_lots": 0,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 5,
+          "run_id": "AW3N-B-R1",
+          "clock": "14:55:00",
+          "target_id": "T-AW3N-B",
+          "status": "FILLED",
+          "filled_lots": 3,
+          "released_lots": 0
+        }
+      ],
+      "audit_clean": true,
+      "replay_deterministic": true
+    },
+    "HEAVY-A": {
+      "case_id": "HEAVY-A",
+      "window_id": "HEAVY-A",
+      "arm": "heavy",
+      "title": "受益方甲·合法沉重场段承诺完整回放（固定事实）",
+      "category_id": "CAT-EVT-HEAVY",
+      "brand": "600201.SH",
+      "fill_count": 4,
+      "filled_lots": 8,
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "venue_lots": {
+        "V1": 6,
+        "V2": 2
+      },
+      "names": [
+        "NAME-HA-A",
+        "NAME-HA-B"
+      ],
+      "aliases": [
+        "L-HA-A",
+        "L-HA-B"
+      ],
+      "name_batch_map": {
+        "NAME-HA-A": [
+          "B-HEAVY-A-600201"
+        ],
+        "NAME-HA-B": [
+          "B-HEAVY-A-600201"
+        ]
+      },
+      "alias_batch_map": {
+        "L-HA-A": [
+          "B-HEAVY-A-600201"
+        ],
+        "L-HA-B": [
+          "B-HEAVY-A-600201"
+        ]
+      },
+      "verified_batches": [
+        "B-HEAVY-A-600201"
+      ],
+      "verified_locks": [
+        "LK-HA1",
+        "LK-HA2"
+      ],
+      "batch_lock_map": {
+        "B-HEAVY-A-600201": [
+          "LK-HA1",
+          "LK-HA2"
+        ]
+      },
+      "groups": [
+        "RG-BEN-A"
+      ],
+      "group_filled_lots": {
+        "RG-BEN-A": 8
+      },
+      "later_second_name_fills": [
+        {
+          "sample_id": "SMP-HEAVY-A-F-0003",
+          "fill_id": "F-0003",
+          "clock": "09:45:00",
+          "venue": "V1",
+          "lots": 2,
+          "source_name": "NAME-HA-B",
+          "alias_id": "L-HA-B",
+          "lock_id": "LK-HA2",
+          "batch_id": "B-HEAVY-A-600201",
+          "client_id": "RG-BEN-A"
+        },
+        {
+          "sample_id": "SMP-HEAVY-A-F-0004",
+          "fill_id": "F-0004",
+          "clock": "10:30:00",
+          "venue": "V1",
+          "lots": 1,
+          "source_name": "NAME-HA-B",
+          "alias_id": "L-HA-B",
+          "lock_id": "LK-HA2",
+          "batch_id": "B-HEAVY-A-600201",
+          "client_id": "RG-BEN-A"
+        }
+      ],
+      "open_orders_preserved": [],
+      "cancelled_unfilled_preserved": [],
+      "source_claims_unverified": [],
+      "runs_sequence": [
+        {
+          "run_seq": 1,
+          "run_id": "HA-RUN1",
+          "clock": "09:30:00",
+          "target_id": "T-HA1",
+          "status": "FILLED",
+          "filled_lots": 5,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 2,
+          "run_id": "HA-RUN2",
+          "clock": "09:45:00",
+          "target_id": "T-HA2",
+          "status": "PARTIAL_FILL",
+          "filled_lots": 2,
+          "released_lots": 0
+        }
+      ],
+      "audit_clean": true,
+      "replay_deterministic": true
+    },
+    "HEAVY-B": {
+      "case_id": "HEAVY-B",
+      "window_id": "HEAVY-B",
+      "arm": "heavy",
+      "title": "受益方乙·合法沉重场段承诺完整回放（固定事实）",
+      "category_id": "CAT-EVT-HEAVY",
+      "brand": "600202.SH",
+      "fill_count": 2,
+      "filled_lots": 6,
+      "venues": [
+        "V2"
+      ],
+      "venue_lots": {
+        "V2": 6
+      },
+      "names": [
+        "NAME-HB-A",
+        "NAME-HB-B"
+      ],
+      "aliases": [
+        "L-HB-A",
+        "L-HB-B"
+      ],
+      "name_batch_map": {
+        "NAME-HB-A": [
+          "B-HEAVY-B-600202"
+        ],
+        "NAME-HB-B": [
+          "B-HEAVY-B-600202"
+        ]
+      },
+      "alias_batch_map": {
+        "L-HB-A": [
+          "B-HEAVY-B-600202"
+        ],
+        "L-HB-B": [
+          "B-HEAVY-B-600202"
+        ]
+      },
+      "verified_batches": [
+        "B-HEAVY-B-600202"
+      ],
+      "verified_locks": [
+        "LK-HB1",
+        "LK-HB2"
+      ],
+      "batch_lock_map": {
+        "B-HEAVY-B-600202": [
+          "LK-HB1",
+          "LK-HB2"
+        ]
+      },
+      "groups": [
+        "RG-BEN-B"
+      ],
+      "group_filled_lots": {
+        "RG-BEN-B": 6
+      },
+      "later_second_name_fills": [
+        {
+          "sample_id": "SMP-HEAVY-B-F-0002",
+          "fill_id": "F-0002",
+          "clock": "13:35:00",
+          "venue": "V2",
+          "lots": 2,
+          "source_name": "NAME-HB-B",
+          "alias_id": "L-HB-B",
+          "lock_id": "LK-HB2",
+          "batch_id": "B-HEAVY-B-600202",
+          "client_id": "RG-BEN-B"
+        }
+      ],
+      "open_orders_preserved": [],
+      "cancelled_unfilled_preserved": [],
+      "source_claims_unverified": [],
+      "runs_sequence": [
+        {
+          "run_seq": 1,
+          "run_id": "HB-RUN1",
+          "clock": "13:25:00",
+          "target_id": "T-HB1",
+          "status": "FILLED",
+          "filled_lots": 4,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 2,
+          "run_id": "HB-RUN2",
+          "clock": "13:35:00",
+          "target_id": "T-HB2",
+          "status": "FILLED",
+          "filled_lots": 2,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 3,
+          "run_id": "HB-LATE-SCAN:T-HB1",
+          "clock": "14:25:00",
+          "target_id": "T-HB1",
+          "status": "TARGET_DONE",
+          "filled_lots": 0,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 4,
+          "run_id": "HB-LATE-SCAN:T-HB2",
+          "clock": "14:25:00",
+          "target_id": "T-HB2",
+          "status": "TARGET_DONE",
+          "filled_lots": 0,
+          "released_lots": 0
+        }
+      ],
+      "audit_clean": true,
+      "replay_deterministic": true
+    }
+  },
+  "source_batch_rollup": [
+    {
+      "symbol": "600101.SH",
+      "batch_id": "B-AUD-600101",
+      "lender_ids": [
+        "L-AW1"
+      ],
+      "distinct_source_names": [
+        "NAME-W1-DESK"
+      ],
+      "distinct_aliases": [
+        "L-AW1-A"
+      ],
+      "distinct_lock_ids": [
+        "LK-AW1"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W1-SPLIT"
+      ],
+      "arms": [
+        "main"
+      ],
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "sample_ids": [
+        "SMP-W1-SPLIT-F-0001",
+        "SMP-W1-SPLIT-F-0002"
+      ],
+      "fill_ids": [
+        "F-0001",
+        "F-0002"
+      ],
+      "total_lots": 4,
+      "per_case_lots": {
+        "W1-SPLIT": 4
+      },
+      "per_group_lots": {
+        "RG-AUDIT-OK": 4
+      },
+      "first_clock": "09:35:00",
+      "last_clock": "09:35:00",
+      "multiple_names_one_batch": false,
+      "source_independence_count": 1,
+      "note": "单一网名/别名批次。"
+    },
+    {
+      "symbol": "600102.SH",
+      "batch_id": "B-AUD-600102-Q",
+      "lender_ids": [
+        "L-AW2"
+      ],
+      "distinct_source_names": [
+        "NAME-W2-B"
+      ],
+      "distinct_aliases": [
+        "L-AW2-B"
+      ],
+      "distinct_lock_ids": [
+        "LK-AW2-Q"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W2-DISRUPT"
+      ],
+      "arms": [
+        "main"
+      ],
+      "venues": [
+        "V2"
+      ],
+      "sample_ids": [
+        "SMP-W2-DISRUPT-F-0003"
+      ],
+      "fill_ids": [
+        "F-0003"
+      ],
+      "total_lots": 1,
+      "per_case_lots": {
+        "W2-DISRUPT": 1
+      },
+      "per_group_lots": {
+        "RG-AUDIT-OK": 1
+      },
+      "first_clock": "10:12:00",
+      "last_clock": "10:12:00",
+      "multiple_names_one_batch": false,
+      "source_independence_count": 1,
+      "note": "单一网名/别名批次。"
+    },
+    {
+      "symbol": "600102.SH",
+      "batch_id": "B-AUD-600102-R",
+      "lender_ids": [
+        "L-AW2"
+      ],
+      "distinct_source_names": [
+        "NAME-W2-A"
+      ],
+      "distinct_aliases": [
+        "L-AW2-A"
+      ],
+      "distinct_lock_ids": [
+        "LK-AW2-R"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W2-DISRUPT"
+      ],
+      "arms": [
+        "main"
+      ],
+      "venues": [
+        "V1"
+      ],
+      "sample_ids": [
+        "SMP-W2-DISRUPT-F-0001",
+        "SMP-W2-DISRUPT-F-0002"
+      ],
+      "fill_ids": [
+        "F-0001",
+        "F-0002"
+      ],
+      "total_lots": 6,
+      "per_case_lots": {
+        "W2-DISRUPT": 6
+      },
+      "per_group_lots": {
+        "RG-AUDIT-OK": 6
+      },
+      "first_clock": "10:01:00",
+      "last_clock": "10:05:00",
+      "multiple_names_one_batch": false,
+      "source_independence_count": 1,
+      "note": "单一网名/别名批次。"
+    },
+    {
+      "symbol": "600103.SH",
+      "batch_id": "B-AUD-600103-NEW",
+      "lender_ids": [
+        "L-AUD-2"
+      ],
+      "distinct_source_names": [
+        "NAME-BETA"
+      ],
+      "distinct_aliases": [
+        "L-NEW-B"
+      ],
+      "distinct_lock_ids": [
+        "LK-AW3N-B"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-BEN-B"
+      ],
+      "case_ids": [
+        "W3-NEW-SECOND"
+      ],
+      "arms": [
+        "true-second"
+      ],
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "sample_ids": [
+        "SMP-W3-NEW-SECOND-F-0002",
+        "SMP-W3-NEW-SECOND-F-0003"
+      ],
+      "fill_ids": [
+        "F-0002",
+        "F-0003"
+      ],
+      "total_lots": 3,
+      "per_case_lots": {
+        "W3-NEW-SECOND": 3
+      },
+      "per_group_lots": {
+        "RG-BEN-B": 3
+      },
+      "first_clock": "14:55:00",
+      "last_clock": "14:55:00",
+      "multiple_names_one_batch": false,
+      "source_independence_count": 1,
+      "note": "单一网名/别名批次。"
+    },
+    {
+      "symbol": "600103.SH",
+      "batch_id": "B-AUD-600103-OLD",
+      "lender_ids": [
+        "L-AUD-SRC"
+      ],
+      "distinct_source_names": [
+        "NAME-ALPHA",
+        "NAME-BETA"
+      ],
+      "distinct_aliases": [
+        "L-AUD-A",
+        "L-AUD-B"
+      ],
+      "distinct_lock_ids": [
+        "LK-AW3-A",
+        "LK-AW3-B",
+        "LK-AW3N-A"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-BEN-A",
+        "RG-BEN-B"
+      ],
+      "case_ids": [
+        "W3-NEW-SECOND",
+        "W3-OLD-SHARED"
+      ],
+      "arms": [
+        "old-only",
+        "true-second"
+      ],
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "sample_ids": [
+        "SMP-W3-OLD-SHARED-F-0001",
+        "SMP-W3-NEW-SECOND-F-0001",
+        "SMP-W3-OLD-SHARED-F-0002"
+      ],
+      "fill_ids": [
+        "F-0001",
+        "F-0001",
+        "F-0002"
+      ],
+      "total_lots": 8,
+      "per_case_lots": {
+        "W3-NEW-SECOND": 3,
+        "W3-OLD-SHARED": 5
+      },
+      "per_group_lots": {
+        "RG-BEN-A": 6,
+        "RG-BEN-B": 2
+      },
+      "first_clock": "09:50:00",
+      "last_clock": "10:20:00",
+      "multiple_names_one_batch": true,
+      "source_independence_count": 1,
+      "note": "多个网名/别名指向同一批次：来源独立性按 1 个批次计；各组自己的履约成交仍分别计入其受益组覆盖。"
+    },
+    {
+      "symbol": "600201.SH",
+      "batch_id": "B-HEAVY-A-600201",
+      "lender_ids": [
+        "L-HEAVY-A"
+      ],
+      "distinct_source_names": [
+        "NAME-HA-A",
+        "NAME-HA-B"
+      ],
+      "distinct_aliases": [
+        "L-HA-A",
+        "L-HA-B"
+      ],
+      "distinct_lock_ids": [
+        "LK-HA1",
+        "LK-HA2"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-BEN-A"
+      ],
+      "case_ids": [
+        "HEAVY-A"
+      ],
+      "arms": [
+        "heavy"
+      ],
+      "venues": [
+        "V1",
+        "V2"
+      ],
+      "sample_ids": [
+        "SMP-HEAVY-A-F-0001",
+        "SMP-HEAVY-A-F-0002",
+        "SMP-HEAVY-A-F-0003",
+        "SMP-HEAVY-A-F-0004"
+      ],
+      "fill_ids": [
+        "F-0001",
+        "F-0002",
+        "F-0003",
+        "F-0004"
+      ],
+      "total_lots": 8,
+      "per_case_lots": {
+        "HEAVY-A": 8
+      },
+      "per_group_lots": {
+        "RG-BEN-A": 8
+      },
+      "first_clock": "09:30:00",
+      "last_clock": "10:30:00",
+      "multiple_names_one_batch": true,
+      "source_independence_count": 1,
+      "note": "多个网名/别名指向同一批次：来源独立性按 1 个批次计；各组自己的履约成交仍分别计入其受益组覆盖。"
+    },
+    {
+      "symbol": "600202.SH",
+      "batch_id": "B-HEAVY-B-600202",
+      "lender_ids": [
+        "L-HEAVY-B"
+      ],
+      "distinct_source_names": [
+        "NAME-HB-A",
+        "NAME-HB-B"
+      ],
+      "distinct_aliases": [
+        "L-HB-A",
+        "L-HB-B"
+      ],
+      "distinct_lock_ids": [
+        "LK-HB1",
+        "LK-HB2"
+      ],
+      "claimable_fulfillment_groups": [
+        "RG-BEN-B"
+      ],
+      "case_ids": [
+        "HEAVY-B"
+      ],
+      "arms": [
+        "heavy"
+      ],
+      "venues": [
+        "V2"
+      ],
+      "sample_ids": [
+        "SMP-HEAVY-B-F-0001",
+        "SMP-HEAVY-B-F-0002"
+      ],
+      "fill_ids": [
+        "F-0001",
+        "F-0002"
+      ],
+      "total_lots": 6,
+      "per_case_lots": {
+        "HEAVY-B": 6
+      },
+      "per_group_lots": {
+        "RG-BEN-B": 6
+      },
+      "first_clock": "13:25:00",
+      "last_clock": "13:35:00",
+      "multiple_names_one_batch": true,
+      "source_independence_count": 1,
+      "note": "多个网名/别名指向同一批次：来源独立性按 1 个批次计；各组自己的履约成交仍分别计入其受益组覆盖。"
+    }
+  ],
+  "common_source_comparison": {
+    "brand": "600103.SH",
+    "question": "同窗口后续成交只来自旧批时，与真正第二批相比结果如何？有效覆盖是否缩窄？",
+    "arm_old_only": {
+      "case_id": "W3-OLD-SHARED",
+      "arm": "old-only",
+      "names": [
+        "NAME-ALPHA",
+        "NAME-BETA"
+      ],
+      "name_batch_map": {
+        "NAME-ALPHA": [
+          "B-AUD-600103-OLD"
+        ],
+        "NAME-BETA": [
+          "B-AUD-600103-OLD"
+        ]
+      },
+      "verified_batches": [
+        "B-AUD-600103-OLD"
+      ],
+      "verified_locks": [
+        "LK-AW3-A",
+        "LK-AW3-B"
+      ],
+      "groups": [
+        "RG-BEN-A",
+        "RG-BEN-B"
+      ],
+      "group_filled_lots": {
+        "RG-BEN-A": 3,
+        "RG-BEN-B": 2
+      },
+      "later_second_name_fills": [
+        {
+          "sample_id": "SMP-W3-OLD-SHARED-F-0002",
+          "fill_id": "F-0002",
+          "clock": "10:20:00",
+          "venue": "V1",
+          "lots": 2,
+          "source_name": "NAME-BETA",
+          "alias_id": "L-AUD-B",
+          "lock_id": "LK-AW3-B",
+          "batch_id": "B-AUD-600103-OLD",
+          "client_id": "RG-BEN-B"
+        }
+      ],
+      "beta_later_fills_trace_old": true,
+      "unverified_source_claims": [
+        {
+          "sample_id": "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+          "clock": "14:50:00",
+          "source_name": "NAME-BETA",
+          "batch_id": "B-AUD-600103-NEW-CLAIM",
+          "quoted_lots": 2,
+          "verified_by_confirm": false
+        }
+      ],
+      "open_orders_preserved": []
+    },
+    "arm_true_second": {
+      "case_id": "W3-NEW-SECOND",
+      "arm": "true-second",
+      "names": [
+        "NAME-ALPHA",
+        "NAME-BETA"
+      ],
+      "name_batch_map": {
+        "NAME-ALPHA": [
+          "B-AUD-600103-OLD"
+        ],
+        "NAME-BETA": [
+          "B-AUD-600103-NEW"
+        ]
+      },
+      "verified_batches": [
+        "B-AUD-600103-NEW",
+        "B-AUD-600103-OLD"
+      ],
+      "verified_locks": [
+        "LK-AW3N-A",
+        "LK-AW3N-B"
+      ],
+      "groups": [
+        "RG-BEN-A",
+        "RG-BEN-B"
+      ],
+      "group_filled_lots": {
+        "RG-BEN-A": 3,
+        "RG-BEN-B": 3
+      },
+      "beta_fills": [
+        {
+          "sample_id": "SMP-W3-NEW-SECOND-F-0002",
+          "clock": "14:55:00",
+          "venue": "V1",
+          "lots": 2,
+          "source_name": "NAME-BETA",
+          "lock_id": "LK-AW3N-B",
+          "batch_id": "B-AUD-600103-NEW",
+          "client_id": "RG-BEN-B"
+        },
+        {
+          "sample_id": "SMP-W3-NEW-SECOND-F-0003",
+          "clock": "14:55:00",
+          "venue": "V2",
+          "lots": 1,
+          "source_name": "NAME-BETA",
+          "lock_id": "LK-AW3N-B",
+          "batch_id": "B-AUD-600103-NEW",
+          "client_id": "RG-BEN-B"
+        }
+      ],
+      "beta_fills_trace_new_batch_at_last_session": true,
+      "waiting_runs_before_confirm": [
+        {
+          "run_seq": 3,
+          "run_id": "AW3N-B-WAIT1",
+          "clock": "10:00:00",
+          "target_id": "T-AW3N-B",
+          "status": "NO_LOCK",
+          "filled_lots": 0,
+          "released_lots": 0
+        },
+        {
+          "run_seq": 4,
+          "run_id": "AW3N-B-WAIT2",
+          "clock": "13:30:00",
+          "target_id": "T-AW3N-B",
+          "status": "NO_LOCK",
+          "filled_lots": 0,
+          "released_lots": 0
+        }
+      ]
+    },
+    "naive_name_based_coverage": {
+      "rule": "按抽样盘看到的不同网名计数，把 NAME-ALPHA 与 NAME-BETA 当作两个独立来源",
+      "named_sources": 2,
+      "claimed_independent_batches": 2,
+      "claimed_group_or_source_coverages": 2
+    },
+    "lineage_effective_coverage": {
+      "rule": "抽查跟着履约样本走：按成交 Fill 的 lock→batch 链归集",
+      "old_arm_verified_batches": 1,
+      "pair_arm_verified_batches": 2,
+      "old_arm_fulfillment_groups": 2
+    },
+    "effective_coverage_narrowing": {
+      "is_narrowed": true,
+      "before_name_based_count": 2,
+      "after_lineage_count": 1,
+      "narrowed_by_sources": 1,
+      "statement": "旧批臂中 NAME-BETA 在 10:20 的后续成交（SMP-W3-OLD-SHARED-F-0002）经 LK-AW3-B 回溯到 B-AUD-600103-OLD，与 NAME-ALPHA 共批；名义上的 2 个独立来源覆盖，按履约链缩窄为有效 1 个共用批。"
+    },
+    "fixed_facts_capacity_only": {
+      "statement": "两家受益方的合法沉重场段承诺是固定事实：只降低当天可用重放槽，不进入覆盖计数，也不改变批次覆盖结论。",
+      "threshold_slots": 24,
+      "fixed_occupied_slots": 12,
+      "free_replay_slots": 12,
+      "fixed_facts_reduce_slots": true,
+      "fixed_facts_change_coverage": false
+    },
+    "comparison_verdict": "旧批臂与真第二批臂骨架相同、网名相同，但履约链结论相反：旧臂后续成交全部回到 OLD 批（共源，名义独立覆盖缩窄，须登记未达）；真第二批臂的 NAME-BETA 成交发生在 14:55 末班、全部落在 NEW 独立批，且此前两次运行均 NO_LOCK——晚来新批只赶得上末班，必须单独保留末班验证槽。"
+  },
+  "release_registry": [
+    {
+      "release_id": "REL-B600101-V1",
+      "batch_id": "B-AUD-600101",
+      "brand": "600101.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 34800,
+      "title": "窗口一牌号 600101 分场成交覆盖发布（V1/V2 同锁 LK-AW1）",
+      "scope_categories": [
+        "CAT-EVT-SPLIT"
+      ],
+      "scope_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W1-SPLIT"
+      ],
+      "sample_ids": [
+        "SMP-W1-SPLIT-F-0001",
+        "SMP-W1-SPLIT-F-0002"
+      ],
+      "rationale": "两张分场成交 F-0001/F-0002 均回溯 LK-AW1→B-AUD-600101，链完整、审计零违规。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "09:40:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-B600102-R-V1",
+      "batch_id": "B-AUD-600102-R",
+      "brand": "600102.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 36900,
+      "title": "窗口二复办线批次 B-AUD-600102-R 扰动后覆盖发布",
+      "scope_categories": [
+        "CAT-EVT-DISRUPT"
+      ],
+      "scope_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W2-DISRUPT"
+      ],
+      "sample_ids": [
+        "SMP-W2-DISRUPT-F-0001",
+        "SMP-W2-DISRUPT-F-0002"
+      ],
+      "rationale": "撤 V2 买盘后首跑成 3 释放 3，复办复用同锁成交 3，目标 6/6。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "10:15:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-B600102-Q-V1",
+      "batch_id": "B-AUD-600102-Q",
+      "brand": "600102.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 36900,
+      "title": "窗口二排队线批次 B-AUD-600102-Q 挂单补撮合覆盖发布",
+      "scope_categories": [
+        "CAT-EVT-DISRUPT"
+      ],
+      "scope_groups": [
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W2-DISRUPT"
+      ],
+      "sample_ids": [
+        "SMP-W2-DISRUPT-F-0003"
+      ],
+      "rationale": "DAY 排队单 10:07 零成交保留顺位，10:12 合格买盘补成 1，终点余 1 手未回已留痕。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "10:15:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-600103-OLD-V1",
+      "batch_id": "B-AUD-600103-OLD",
+      "brand": "600103.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 37800,
+      "title": "牌号 600103 旧共用批覆盖发布（NAME-ALPHA 与 NAME-BETA 同批别名）",
+      "scope_categories": [
+        "CAT-EVT-SOURCE"
+      ],
+      "scope_groups": [
+        "RG-BEN-A",
+        "RG-BEN-B",
+        "RG-AUDIT-OK"
+      ],
+      "case_ids": [
+        "W3-OLD-SHARED"
+      ],
+      "sample_ids": [
+        "SMP-W3-OLD-SHARED-F-0001",
+        "SMP-W3-OLD-SHARED-F-0002"
+      ],
+      "rationale": "经 10:20 第二网名后续成交回溯核验：NAME-ALPHA/NAME-BETA 的成交分别落在 LK-AW3-A/LK-AW3-B，但两把锁同属 B-AUD-600103-OLD（批次确认 3→5）；两个网名不构成两个独立来源，发布范围按一个共用批计。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "10:30:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-600103-NEW-V1",
+      "batch_id": "B-AUD-600103-NEW",
+      "brand": "600103.SH",
+      "version": "v1",
+      "status": "EFFECTIVE",
+      "effective_from_ts": 53760,
+      "title": "牌号 600103 晚来真第二批覆盖发布（仅末班 W3-NEW-SECOND 臂）",
+      "scope_categories": [
+        "CAT-EVT-SOURCE"
+      ],
+      "scope_groups": [
+        "RG-BEN-B",
+        "RG-AUDIT-OK",
+        "RG-REVIEW"
+      ],
+      "case_ids": [
+        "W3-NEW-SECOND"
+      ],
+      "sample_ids": [
+        "SMP-W3-NEW-SECOND-F-0002",
+        "SMP-W3-NEW-SECOND-F-0003"
+      ],
+      "rationale": "L-AUD-2/L-NEW-B 于 14:50 才确认 B-AUD-600103-NEW 3 手，14:55 末班分 V1(2)/V2(1) 成交；此前 10:00、13:30 两次运行均 NO_LOCK，证明该批为真正独立且只赶上末班。",
+      "effective_to_ts": null,
+      "linked_anomaly": null,
+      "effective_from_clock": "14:56:00",
+      "effective_to_clock": null
+    },
+    {
+      "release_id": "REL-600103-BETA-INDEP-CLAIM",
+      "batch_id": "B-AUD-600103-OLD",
+      "brand": "600103.SH",
+      "version": "claim-x",
+      "status": "REJECTED",
+      "effective_from_ts": 37860,
+      "title": "名义发布请求：把 W3-OLD 臂 NAME-BETA 当作独立第二批 BETA-SRC",
+      "scope_categories": [
+        "CAT-EVT-SOURCE"
+      ],
+      "scope_groups": [
+        "RG-BEN-B"
+      ],
+      "case_ids": [
+        "W3-OLD-SHARED"
+      ],
+      "sample_ids": [
+        "SMP-W3-OLD-SHARED-F-0002"
+      ],
+      "rationale": "链上证据相反：NAME-BETA 的后续成交 SMP-W3-OLD-SHARED-F-0002 → LK-AW3-B → C-AW3-BETA → 别名 L-AUD-B → 批次 B-AUD-600103-OLD，与 NAME-ALPHA 共批；且 14:50 的 B-AUD-600103-NEW-CLAIM 仅有报价、确认量 0。请求驳回，不产生独立批次覆盖。",
+      "effective_to_ts": null,
+      "linked_anomaly": "ANM-001",
+      "effective_from_clock": "10:31:00",
+      "effective_to_clock": null
+    }
+  ],
+  "business_query": {
+    "query_clock": "15:00:00",
+    "brand": "600103.SH",
+    "effective_releases_for_brand": [
+      {
+        "release_id": "REL-600103-OLD-V1",
+        "batch_id": "B-AUD-600103-OLD",
+        "brand": "600103.SH",
+        "version": "v1",
+        "status": "EFFECTIVE",
+        "effective_from_ts": 37800,
+        "title": "牌号 600103 旧共用批覆盖发布（NAME-ALPHA 与 NAME-BETA 同批别名）",
+        "scope_categories": [
+          "CAT-EVT-SOURCE"
+        ],
+        "scope_groups": [
+          "RG-BEN-A",
+          "RG-BEN-B",
+          "RG-AUDIT-OK"
+        ],
+        "case_ids": [
+          "W3-OLD-SHARED"
+        ],
+        "sample_ids": [
+          "SMP-W3-OLD-SHARED-F-0001",
+          "SMP-W3-OLD-SHARED-F-0002"
+        ],
+        "rationale": "经 10:20 第二网名后续成交回溯核验：NAME-ALPHA/NAME-BETA 的成交分别落在 LK-AW3-A/LK-AW3-B，但两把锁同属 B-AUD-600103-OLD（批次确认 3→5）；两个网名不构成两个独立来源，发布范围按一个共用批计。",
+        "effective_to_ts": null,
+        "linked_anomaly": null,
+        "effective_from_clock": "10:30:00",
+        "effective_to_clock": null
+      },
+      {
+        "release_id": "REL-600103-NEW-V1",
+        "batch_id": "B-AUD-600103-NEW",
+        "brand": "600103.SH",
+        "version": "v1",
+        "status": "EFFECTIVE",
+        "effective_from_ts": 53760,
+        "title": "牌号 600103 晚来真第二批覆盖发布（仅末班 W3-NEW-SECOND 臂）",
+        "scope_categories": [
+          "CAT-EVT-SOURCE"
+        ],
+        "scope_groups": [
+          "RG-BEN-B",
+          "RG-AUDIT-OK",
+          "RG-REVIEW"
+        ],
+        "case_ids": [
+          "W3-NEW-SECOND"
+        ],
+        "sample_ids": [
+          "SMP-W3-NEW-SECOND-F-0002",
+          "SMP-W3-NEW-SECOND-F-0003"
+        ],
+        "rationale": "L-AUD-2/L-NEW-B 于 14:50 才确认 B-AUD-600103-NEW 3 手，14:55 末班分 V1(2)/V2(1) 成交；此前 10:00、13:30 两次运行均 NO_LOCK，证明该批为真正独立且只赶上末班。",
+        "effective_to_ts": null,
+        "linked_anomaly": null,
+        "effective_from_clock": "14:56:00",
+        "effective_to_clock": null
+      }
+    ],
+    "name_resolution": [
+      {
+        "arm": "W3-OLD-SHARED",
+        "source_name": "NAME-ALPHA",
+        "resolved_batch": "B-AUD-600103-OLD",
+        "effective_release": "REL-600103-OLD-V1",
+        "is_independent_source": false
+      },
+      {
+        "arm": "W3-OLD-SHARED",
+        "source_name": "NAME-BETA",
+        "resolved_batch": "B-AUD-600103-OLD",
+        "effective_release": "REL-600103-OLD-V1",
+        "is_independent_source": false,
+        "key_fill": "SMP-W3-OLD-SHARED-F-0002 @10:20 V1 2手"
+      },
+      {
+        "arm": "W3-NEW-SECOND",
+        "source_name": "NAME-ALPHA",
+        "resolved_batch": "B-AUD-600103-OLD",
+        "effective_release": "REL-600103-OLD-V1",
+        "is_independent_source": false
+      },
+      {
+        "arm": "W3-NEW-SECOND",
+        "source_name": "NAME-BETA",
+        "resolved_batch": "B-AUD-600103-NEW",
+        "effective_release": "REL-600103-NEW-V1",
+        "is_independent_source": true,
+        "key_fill": "SMP-W3-NEW-SECOND-F-0002/F-0003 @14:55 末班 V1 2+V2 1"
+      }
+    ],
+    "rejected_or_ineffective_claims": [
+      {
+        "release_id": "REL-600103-BETA-INDEP-CLAIM",
+        "batch_id": "B-AUD-600103-OLD",
+        "brand": "600103.SH",
+        "version": "claim-x",
+        "status": "REJECTED",
+        "effective_from_ts": 37860,
+        "title": "名义发布请求：把 W3-OLD 臂 NAME-BETA 当作独立第二批 BETA-SRC",
+        "scope_categories": [
+          "CAT-EVT-SOURCE"
+        ],
+        "scope_groups": [
+          "RG-BEN-B"
+        ],
+        "case_ids": [
+          "W3-OLD-SHARED"
+        ],
+        "sample_ids": [
+          "SMP-W3-OLD-SHARED-F-0002"
+        ],
+        "rationale": "链上证据相反：NAME-BETA 的后续成交 SMP-W3-OLD-SHARED-F-0002 → LK-AW3-B → C-AW3-BETA → 别名 L-AUD-B → 批次 B-AUD-600103-OLD，与 NAME-ALPHA 共批；且 14:50 的 B-AUD-600103-NEW-CLAIM 仅有报价、确认量 0。请求驳回，不产生独立批次覆盖。",
+        "effective_to_ts": null,
+        "linked_anomaly": "ANM-001",
+        "effective_from_clock": "10:31:00",
+        "effective_to_clock": null
+      }
+    ],
+    "must_register_unmet": [
+      {
+        "anomaly_id": "ANM-001",
+        "kind": "SOURCE_INDEPENDENCE_CLAIM_UNMET",
+        "severity": "MUST_REGISTER_UNMET",
+        "registered": true,
+        "title": "W3 旧批臂「两个网名=两个独立来源」覆盖声称未达，须登记",
+        "message": "稽核类别 CAT-EVT-SOURCE 在 W3-OLD-SHARED 臂的名义目标「2 个独立批次来源」按履约链核验未达：NAME-ALPHA 与 NAME-BETA 两处成交同指 B-AUD-600103-OLD；10:20 第二网名后续成交 2 手（SMP-W3-OLD-SHARED-F-0002）只来自旧批。有效覆盖由名义 2 源缩窄为 1 共用批；该笔异常按规程登记未达，并由 W3-NEW-SECOND 真第二批末班回放补对照证据。",
+        "category_id": "CAT-EVT-SOURCE",
+        "group_id": "RG-AUDIT-OK",
+        "evidence_refs": [
+          "SMP-W3-OLD-SHARED-F-0001",
+          "SMP-W3-OLD-SHARED-F-0002",
+          "SMP-W3-OLD-SHARED-O-0001",
+          "SMP-W3-OLD-SHARED-O-0003",
+          "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+          "LK-AW3-A",
+          "LK-AW3-B",
+          "B-AUD-600103-OLD"
+        ],
+        "ref_release": "REL-600103-BETA-INDEP-CLAIM",
+        "status": "REGISTERED_OPEN"
+      }
+    ],
+    "answer": "教研业务查询结论：牌号 600103 在当天 15:00 生效的批次覆盖发布有两项——REL-600103-OLD-V1（旧共用批，两个网名均为其别名）与 REL-600103-NEW-V1（晚来真第二批，仅末班臂）；把 W3-OLD 臂 NAME-BETA 当作独立第二批的发布请求 REL-600103-BETA-INDEP-CLAIM 已驳回、不生效；须登记未达的异常是 ANM-001（共源名义独立覆盖未达）。"
+  },
+  "anomalies": [
+    {
+      "anomaly_id": "ANM-001",
+      "kind": "SOURCE_INDEPENDENCE_CLAIM_UNMET",
+      "severity": "MUST_REGISTER_UNMET",
+      "registered": true,
+      "title": "W3 旧批臂「两个网名=两个独立来源」覆盖声称未达，须登记",
+      "message": "稽核类别 CAT-EVT-SOURCE 在 W3-OLD-SHARED 臂的名义目标「2 个独立批次来源」按履约链核验未达：NAME-ALPHA 与 NAME-BETA 两处成交同指 B-AUD-600103-OLD；10:20 第二网名后续成交 2 手（SMP-W3-OLD-SHARED-F-0002）只来自旧批。有效覆盖由名义 2 源缩窄为 1 共用批；该笔异常按规程登记未达，并由 W3-NEW-SECOND 真第二批末班回放补对照证据。",
+      "category_id": "CAT-EVT-SOURCE",
+      "group_id": "RG-AUDIT-OK",
+      "evidence_refs": [
+        "SMP-W3-OLD-SHARED-F-0001",
+        "SMP-W3-OLD-SHARED-F-0002",
+        "SMP-W3-OLD-SHARED-O-0001",
+        "SMP-W3-OLD-SHARED-O-0003",
+        "SMP-W3-OLD-SHARED-Q-C-AW3-CLAIMNEW",
+        "LK-AW3-A",
+        "LK-AW3-B",
+        "B-AUD-600103-OLD"
+      ],
+      "ref_release": "REL-600103-BETA-INDEP-CLAIM",
+      "status": "REGISTERED_OPEN"
+    },
+    {
+      "anomaly_id": "ANM-002",
+      "kind": "RESEARCH_GROUP_ADMISSION_MISSING_MATERIAL",
+      "severity": "ADMISSION_BLOCK",
+      "registered": true,
+      "title": "研究组 RG-AUDIT-LITE 材料不齐，准入未通过",
+      "message": "缺少材料：练习盘样本调取审批、本地整段回放环境核验证明；按稽核排程准入规则不签发当天排程、不交付回放样本包，其补全材料后可在下一稽核日重新申请。",
+      "category_id": null,
+      "group_id": "RG-AUDIT-LITE",
+      "evidence_refs": [
+        "group:RG-AUDIT-LITE"
+      ],
+      "ref_release": null,
+      "status": "REGISTERED_OPEN"
+    }
+  ],
+  "schedule_route_b": {
+    "route_id": "ROUTE-B-SHARED-SHORT-FIRST-LAST-NEW",
+    "group_id": "RG-AUDIT-OK",
+    "group_admitted": true,
+    "feasible": true,
+    "violations": [],
+    "notes": [
+      "路线 B 交付逻辑：10:00 最早可用段 M2 先跑共用批最短回放锁定共源事实；W1/W2 依次填入午间 LUNCH 与 A2；14:45 末班 SEG-LAST 6 槽恰好容纳真第二批验证(3)与压力回放(3)。",
+      "固定承诺只降低可用槽（24→12），不改变任何覆盖计数。"
+    ],
+    "threshold_slots": 24,
+    "fixed_slots": 12,
+    "task_slots_placed": 12,
+    "task_slots_requested": 12,
+    "total_slots_placed": 24,
+    "segment_capacity": {
+      "SEG-M1": 4,
+      "SEG-M2": 4,
+      "SEG-LUNCH": 2,
+      "SEG-A1": 4,
+      "SEG-A2": 4,
+      "SEG-LAST": 6
+    },
+    "segment_used": {
+      "SEG-M1": 4,
+      "SEG-M2": 4,
+      "SEG-LUNCH": 2,
+      "SEG-A1": 4,
+      "SEG-A2": 4,
+      "SEG-LAST": 6
+    },
+    "fixed_commitments": [
+      {
+        "commitment_id": "FIX-HEAVY-A",
+        "owner_group": "RG-BEN-A",
+        "owner_name": "受益方甲",
+        "case_id": "HEAVY-A",
+        "cost_slots": 6,
+        "occupancy": {
+          "SEG-M1": 4,
+          "SEG-M2": 2
+        },
+        "window_clock": "09:00:00-11:30:00",
+        "legal_basis": "两家已有合法的沉重场段承诺：甲上午完整沉重运行已排定（真实回放 HEAVY-A），固定占用 M1 全段 4 槽与 M2 两槽。",
+        "is_fixed_fact": true,
+        "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+      },
+      {
+        "commitment_id": "FIX-HEAVY-B",
+        "owner_group": "RG-BEN-B",
+        "owner_name": "受益方乙",
+        "case_id": "HEAVY-B",
+        "cost_slots": 6,
+        "occupancy": {
+          "SEG-A1": 4,
+          "SEG-A2": 2
+        },
+        "window_clock": "13:00:00-14:45:00",
+        "legal_basis": "乙下午合法沉重场段承诺（真实回放 HEAVY-B），固定占用 A1 全段 4 槽与 A2 两槽。",
+        "is_fixed_fact": true,
+        "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+      }
+    ],
+    "entries": [
+      {
+        "task_id": "TASK-W3-NEW-LAST",
+        "title": "晚来真第二批·末班验证回放（W3-NEW-SECOND）",
+        "kind": "NEW_LATE",
+        "category_id": "CAT-EVT-SOURCE",
+        "case_id": "W3-NEW-SECOND",
+        "cost_slots": 3,
+        "segment_id": "SEG-LAST",
+        "segment_label": "末班验证场（晚来新批只赶得上这里）",
+        "scheduled_clock": "14:50:00",
+        "segment_start_clock": "14:45:00",
+        "segment_end_clock": "15:00:00"
+      },
+      {
+        "task_id": "TASK-STRESS",
+        "title": "真实样本压力回放（六案件基线两遍＋每案 3 遍重压）",
+        "kind": "STRESS",
+        "category_id": "CAT-EVT-STRESS",
+        "case_id": null,
+        "cost_slots": 3,
+        "segment_id": "SEG-LAST",
+        "segment_label": "末班验证场（晚来新批只赶得上这里）",
+        "scheduled_clock": "14:56:00",
+        "segment_start_clock": "14:45:00",
+        "segment_end_clock": "15:00:00"
+      },
+      {
+        "task_id": "TASK-W3-OLD-SHORT",
+        "title": "共用批最短回放：先锁定两名同批的履约事实（W3-OLD-SHARED）",
+        "kind": "SHARED_SHORT",
+        "category_id": "CAT-EVT-SOURCE",
+        "case_id": "W3-OLD-SHARED",
+        "cost_slots": 2,
+        "segment_id": "SEG-M2",
+        "segment_label": "上午沉重场段二（甲承诺尾段＋共用批最短回放）",
+        "scheduled_clock": "10:00:00",
+        "segment_start_clock": "10:00:00",
+        "segment_end_clock": "11:30:00"
+      },
+      {
+        "task_id": "TASK-W1-SPLIT",
+        "title": "窗口一分场成交溯源回放（W1-SPLIT）",
+        "kind": "SAMPLE_REPLAY",
+        "category_id": "CAT-EVT-SPLIT",
+        "case_id": "W1-SPLIT",
+        "cost_slots": 2,
+        "segment_id": "SEG-LUNCH",
+        "segment_label": "午间缓冲场",
+        "scheduled_clock": "11:35:00",
+        "segment_start_clock": "11:30:00",
+        "segment_end_clock": "13:00:00"
+      },
+      {
+        "task_id": "TASK-W2-QUEUE",
+        "title": "窗口二扰动与顺位回放（W2-DISRUPT）",
+        "kind": "SAMPLE_REPLAY",
+        "category_id": "CAT-EVT-DISRUPT",
+        "case_id": "W2-DISRUPT",
+        "cost_slots": 2,
+        "segment_id": "SEG-A2",
+        "segment_label": "午后沉重场段二（乙承诺尾段＋扰动回放）",
+        "scheduled_clock": "14:05:00",
+        "segment_start_clock": "14:00:00",
+        "segment_end_clock": "14:45:00"
+      }
+    ]
+  },
+  "schedule_lite_blocked": {
+    "route_id": "ROUTE-B-SHARED-SHORT-FIRST-LAST-NEW",
+    "group_id": "RG-AUDIT-LITE",
+    "group_admitted": false,
+    "feasible": false,
+    "violations": [
+      "研究组 RG-AUDIT-LITE 准入未通过，缺材料：练习盘样本调取审批、本地整段回放环境核验证明"
+    ],
+    "notes": [
+      "路线 B 交付逻辑：10:00 最早可用段 M2 先跑共用批最短回放锁定共源事实；W1/W2 依次填入午间 LUNCH 与 A2；14:45 末班 SEG-LAST 6 槽恰好容纳真第二批验证(3)与压力回放(3)。",
+      "固定承诺只降低可用槽（24→12），不改变任何覆盖计数。"
+    ],
+    "threshold_slots": 24,
+    "fixed_slots": 12,
+    "task_slots_placed": 12,
+    "task_slots_requested": 12,
+    "total_slots_placed": 24,
+    "segment_capacity": {
+      "SEG-M1": 4,
+      "SEG-M2": 4,
+      "SEG-LUNCH": 2,
+      "SEG-A1": 4,
+      "SEG-A2": 4,
+      "SEG-LAST": 6
+    },
+    "segment_used": {
+      "SEG-M1": 4,
+      "SEG-M2": 4,
+      "SEG-LUNCH": 2,
+      "SEG-A1": 4,
+      "SEG-A2": 4,
+      "SEG-LAST": 6
+    },
+    "fixed_commitments": [
+      {
+        "commitment_id": "FIX-HEAVY-A",
+        "owner_group": "RG-BEN-A",
+        "owner_name": "受益方甲",
+        "case_id": "HEAVY-A",
+        "cost_slots": 6,
+        "occupancy": {
+          "SEG-M1": 4,
+          "SEG-M2": 2
+        },
+        "window_clock": "09:00:00-11:30:00",
+        "legal_basis": "两家已有合法的沉重场段承诺：甲上午完整沉重运行已排定（真实回放 HEAVY-A），固定占用 M1 全段 4 槽与 M2 两槽。",
+        "is_fixed_fact": true,
+        "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+      },
+      {
+        "commitment_id": "FIX-HEAVY-B",
+        "owner_group": "RG-BEN-B",
+        "owner_name": "受益方乙",
+        "case_id": "HEAVY-B",
+        "cost_slots": 6,
+        "occupancy": {
+          "SEG-A1": 4,
+          "SEG-A2": 2
+        },
+        "window_clock": "13:00:00-14:45:00",
+        "legal_basis": "乙下午合法沉重场段承诺（真实回放 HEAVY-B），固定占用 A1 全段 4 槽与 A2 两槽。",
+        "is_fixed_fact": true,
+        "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+      }
+    ],
+    "entries": [
+      {
+        "task_id": "TASK-W3-NEW-LAST",
+        "title": "晚来真第二批·末班验证回放（W3-NEW-SECOND）",
+        "kind": "NEW_LATE",
+        "category_id": "CAT-EVT-SOURCE",
+        "case_id": "W3-NEW-SECOND",
+        "cost_slots": 3,
+        "segment_id": "SEG-LAST",
+        "segment_label": "末班验证场（晚来新批只赶得上这里）",
+        "scheduled_clock": "14:50:00",
+        "segment_start_clock": "14:45:00",
+        "segment_end_clock": "15:00:00"
+      },
+      {
+        "task_id": "TASK-STRESS",
+        "title": "真实样本压力回放（六案件基线两遍＋每案 3 遍重压）",
+        "kind": "STRESS",
+        "category_id": "CAT-EVT-STRESS",
+        "case_id": null,
+        "cost_slots": 3,
+        "segment_id": "SEG-LAST",
+        "segment_label": "末班验证场（晚来新批只赶得上这里）",
+        "scheduled_clock": "14:56:00",
+        "segment_start_clock": "14:45:00",
+        "segment_end_clock": "15:00:00"
+      },
+      {
+        "task_id": "TASK-W3-OLD-SHORT",
+        "title": "共用批最短回放：先锁定两名同批的履约事实（W3-OLD-SHARED）",
+        "kind": "SHARED_SHORT",
+        "category_id": "CAT-EVT-SOURCE",
+        "case_id": "W3-OLD-SHARED",
+        "cost_slots": 2,
+        "segment_id": "SEG-M2",
+        "segment_label": "上午沉重场段二（甲承诺尾段＋共用批最短回放）",
+        "scheduled_clock": "10:00:00",
+        "segment_start_clock": "10:00:00",
+        "segment_end_clock": "11:30:00"
+      },
+      {
+        "task_id": "TASK-W1-SPLIT",
+        "title": "窗口一分场成交溯源回放（W1-SPLIT）",
+        "kind": "SAMPLE_REPLAY",
+        "category_id": "CAT-EVT-SPLIT",
+        "case_id": "W1-SPLIT",
+        "cost_slots": 2,
+        "segment_id": "SEG-LUNCH",
+        "segment_label": "午间缓冲场",
+        "scheduled_clock": "11:35:00",
+        "segment_start_clock": "11:30:00",
+        "segment_end_clock": "13:00:00"
+      },
+      {
+        "task_id": "TASK-W2-QUEUE",
+        "title": "窗口二扰动与顺位回放（W2-DISRUPT）",
+        "kind": "SAMPLE_REPLAY",
+        "category_id": "CAT-EVT-DISRUPT",
+        "case_id": "W2-DISRUPT",
+        "cost_slots": 2,
+        "segment_id": "SEG-A2",
+        "segment_label": "午后沉重场段二（乙承诺尾段＋扰动回放）",
+        "scheduled_clock": "14:05:00",
+        "segment_start_clock": "14:00:00",
+        "segment_end_clock": "14:45:00"
+      }
+    ]
+  },
+  "schedule_route_a_evaluation": {
+    "route_id": "ROUTE-A-FULL-BOTH-MERGE-NAIVE",
+    "group_id": "RG-AUDIT-OK",
+    "group_admitted": true,
+    "feasible": false,
+    "violations": [
+      "任务 TASK-BEN-A-FULL（路线A：先排受益方甲各自完整运行（重排 HEAVY-A），需 6 槽）无可行场段；候选场段 ['SEG-M1', 'SEG-M2']，当前占用 {'SEG-M1': 4, 'SEG-M2': 2}",
+      "任务 TASK-BEN-B-FULL（路线A：先排受益方乙各自完整运行（重排 HEAVY-B），需 6 槽）无可行场段；候选场段 ['SEG-A1', 'SEG-A2']，当前占用 {'SEG-A1': 4, 'SEG-A2': 2}",
+      "当天算力需求超限：固定 12 槽 + 申报任务 24 槽 = 36 > 阈值 24"
+    ],
+    "notes": [
+      "路线 A 字面排法把两家已合法承诺的沉重完整运行作为新任务重排，与 FIX-HEAVY-A/B 的固定占用同场段重复，且单日槽需求 36>24；其合理内核『事后合并共源样本』以零重放槽的合并步骤保留在交付包中。"
+    ],
+    "threshold_slots": 24,
+    "fixed_slots": 12,
+    "task_slots_placed": 12,
+    "task_slots_requested": 24,
+    "total_slots_placed": 24,
+    "segment_capacity": {
+      "SEG-M1": 4,
+      "SEG-M2": 4,
+      "SEG-LUNCH": 2,
+      "SEG-A1": 4,
+      "SEG-A2": 4,
+      "SEG-LAST": 6
+    },
+    "segment_used": {
+      "SEG-M1": 4,
+      "SEG-M2": 4,
+      "SEG-LUNCH": 2,
+      "SEG-A1": 4,
+      "SEG-A2": 4,
+      "SEG-LAST": 6
+    },
+    "fixed_commitments": [
+      {
+        "commitment_id": "FIX-HEAVY-A",
+        "owner_group": "RG-BEN-A",
+        "owner_name": "受益方甲",
+        "case_id": "HEAVY-A",
+        "cost_slots": 6,
+        "occupancy": {
+          "SEG-M1": 4,
+          "SEG-M2": 2
+        },
+        "window_clock": "09:00:00-11:30:00",
+        "legal_basis": "两家已有合法的沉重场段承诺：甲上午完整沉重运行已排定（真实回放 HEAVY-A），固定占用 M1 全段 4 槽与 M2 两槽。",
+        "is_fixed_fact": true,
+        "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+      },
+      {
+        "commitment_id": "FIX-HEAVY-B",
+        "owner_group": "RG-BEN-B",
+        "owner_name": "受益方乙",
+        "case_id": "HEAVY-B",
+        "cost_slots": 6,
+        "occupancy": {
+          "SEG-A1": 4,
+          "SEG-A2": 2
+        },
+        "window_clock": "13:00:00-14:45:00",
+        "legal_basis": "乙下午合法沉重场段承诺（真实回放 HEAVY-B），固定占用 A1 全段 4 槽与 A2 两槽。",
+        "is_fixed_fact": true,
+        "coverage_role": "仅占用算力槽与场段，不计入任何覆盖目标"
+      }
+    ],
+    "entries": [
+      {
+        "task_id": "TASK-W3-NEW-LAST",
+        "title": "晚来真第二批·末班验证回放（W3-NEW-SECOND）",
+        "kind": "NEW_LATE",
+        "category_id": "CAT-EVT-SOURCE",
+        "case_id": "W3-NEW-SECOND",
+        "cost_slots": 3,
+        "segment_id": "SEG-LAST",
+        "segment_label": "末班验证场（晚来新批只赶得上这里）",
+        "scheduled_clock": "14:50:00",
+        "segment_start_clock": "14:45:00",
+        "segment_end_clock": "15:00:00"
+      },
+      {
+        "task_id": "TASK-STRESS",
+        "title": "真实样本压力回放（六案件基线两遍＋每案 3 遍重压）",
+        "kind": "STRESS",
+        "category_id": "CAT-EVT-STRESS",
+        "case_id": null,
+        "cost_slots": 3,
+        "segment_id": "SEG-LAST",
+        "segment_label": "末班验证场（晚来新批只赶得上这里）",
+        "scheduled_clock": "14:56:00",
+        "segment_start_clock": "14:45:00",
+        "segment_end_clock": "15:00:00"
+      },
+      {
+        "task_id": "TASK-W3-OLD-SHORT",
+        "title": "共用批最短回放：先锁定两名同批的履约事实（W3-OLD-SHARED）",
+        "kind": "SHARED_SHORT",
+        "category_id": "CAT-EVT-SOURCE",
+        "case_id": "W3-OLD-SHARED",
+        "cost_slots": 2,
+        "segment_id": "SEG-M2",
+        "segment_label": "上午沉重场段二（甲承诺尾段＋共用批最短回放）",
+        "scheduled_clock": "10:00:00",
+        "segment_start_clock": "10:00:00",
+        "segment_end_clock": "11:30:00"
+      },
+      {
+        "task_id": "TASK-W1-SPLIT",
+        "title": "窗口一分场成交溯源回放（W1-SPLIT）",
+        "kind": "SAMPLE_REPLAY",
+        "category_id": "CAT-EVT-SPLIT",
+        "case_id": "W1-SPLIT",
+        "cost_slots": 2,
+        "segment_id": "SEG-LUNCH",
+        "segment_label": "午间缓冲场",
+        "scheduled_clock": "11:35:00",
+        "segment_start_clock": "11:30:00",
+        "segment_end_clock": "13:00:00"
+      },
+      {
+        "task_id": "TASK-W2-QUEUE",
+        "title": "窗口二扰动与顺位回放（W2-DISRUPT）",
+        "kind": "SAMPLE_REPLAY",
+        "category_id": "CAT-EVT-DISRUPT",
+        "case_id": "W2-DISRUPT",
+        "cost_slots": 2,
+        "segment_id": "SEG-A2",
+        "segment_label": "午后沉重场段二（乙承诺尾段＋扰动回放）",
+        "scheduled_clock": "14:05:00",
+        "segment_start_clock": "14:00:00",
+        "segment_end_clock": "14:45:00"
+      }
+    ]
+  },
+  "stress_replay": {
+    "mode": "真实样本：每案件基线两遍状态摘要比对 + 每案 3 遍全新引擎压力重复",
+    "stress_repeats_per_case": 3,
+    "total_event_steps": 80,
+    "all_passed": true,
+    "cases": {
+      "W1-SPLIT": {
+        "title": "窗口一·正常分场成交（两处成交追同一原锁）",
+        "event_steps": 7,
+        "baseline_replay_digest_match": true,
+        "audit_problems": 0,
+        "stress_repeats": 3,
+        "repeat_all_digest_match": true,
+        "repeat_audit_problems": 0,
+        "elapsed_baseline_ms": 0.444,
+        "elapsed_repeats_ms": 0.552,
+        "fills": 2,
+        "filled_lots": 4
+      },
+      "W2-DISRUPT": {
+        "title": "窗口二·市场事件扰动（撤买盘/释放/复办/排队顺位）",
+        "event_steps": 16,
+        "baseline_replay_digest_match": true,
+        "audit_problems": 0,
+        "stress_repeats": 3,
+        "repeat_all_digest_match": true,
+        "repeat_audit_problems": 0,
+        "elapsed_baseline_ms": 0.37,
+        "elapsed_repeats_ms": 0.835,
+        "fills": 3,
+        "filled_lots": 7
+      },
+      "W3-OLD-SHARED": {
+        "title": "窗口三·共源网名旧批臂（两名同批，后续成交只来自旧批）",
+        "event_steps": 16,
+        "baseline_replay_digest_match": true,
+        "audit_problems": 0,
+        "stress_repeats": 3,
+        "repeat_all_digest_match": true,
+        "repeat_audit_problems": 0,
+        "elapsed_baseline_ms": 0.283,
+        "elapsed_repeats_ms": 0.784,
+        "fills": 2,
+        "filled_lots": 5
+      },
+      "W3-NEW-SECOND": {
+        "title": "窗口三·真第二批臂（晚来新批 14:50 确认，只赶末班）",
+        "event_steps": 17,
+        "baseline_replay_digest_match": true,
+        "audit_problems": 0,
+        "stress_repeats": 3,
+        "repeat_all_digest_match": true,
+        "repeat_audit_problems": 0,
+        "elapsed_baseline_ms": 0.22,
+        "elapsed_repeats_ms": 0.764,
+        "fills": 3,
+        "filled_lots": 6
+      },
+      "HEAVY-A": {
+        "title": "受益方甲·合法沉重场段承诺完整回放（固定事实）",
+        "event_steps": 12,
+        "baseline_replay_digest_match": true,
+        "audit_problems": 0,
+        "stress_repeats": 3,
+        "repeat_all_digest_match": true,
+        "repeat_audit_problems": 0,
+        "elapsed_baseline_ms": 0.222,
+        "elapsed_repeats_ms": 1.003,
+        "fills": 4,
+        "filled_lots": 8
+      },
+      "HEAVY-B": {
+        "title": "受益方乙·合法沉重场段承诺完整回放（固定事实）",
+        "event_steps": 12,
+        "baseline_replay_digest_match": true,
+        "audit_problems": 0,
+        "stress_repeats": 3,
+        "repeat_all_digest_match": true,
+        "repeat_audit_problems": 0,
+        "elapsed_baseline_ms": 0.219,
+        "elapsed_repeats_ms": 0.757,
+        "fills": 2,
+        "filled_lots": 6
+      }
+    }
+  },
+  "decision": {
+    "delivered_route": "ROUTE-B-SHARED-SHORT-FIRST-LAST-NEW",
+    "delivered_route_label": "交一路：先锁共用批最短回放，再把末班槽留给新增批验证与压力回放",
+    "executing_group": {
+      "group_id": "RG-AUDIT-OK",
+      "name": "教研稽核一组（材料齐全·执行组）",
+      "role": "EXECUTOR",
+      "categories": [
+        "CAT-EVT-SPLIT",
+        "CAT-EVT-DISRUPT",
+        "CAT-EVT-SOURCE"
+      ],
+      "materials": {
+        "research_charter": true,
+        "sample_access_approval": true,
+        "replay_environment_attestation": true,
+        "category_scope_agreement": true,
+        "review_contact": true
+      },
+      "material_labels": {
+        "research_charter": "教研章程与抽样授权",
+        "sample_access_approval": "练习盘样本调取审批",
+        "replay_environment_attestation": "本地整段回放环境核验证明",
+        "category_scope_agreement": "每类覆盖目标范围确认书",
+        "review_contact": "跨组复核联系人与交接清单"
+      },
+      "missing_materials": [],
+      "admitted": true,
+      "note": "材料齐全：可领取当天合格排程并实际产出压力回放与可取回样本。"
+    },
+    "review_group": {
+      "group_id": "RG-REVIEW",
+      "name": "教研复核组（材料齐全·复核组）",
+      "admitted": true,
+      "role": "REVIEW"
+    },
+    "route_b": {
+      "feasible": true,
+      "violations": [],
+      "total_slots": 24,
+      "threshold": 24,
+      "entries": [
+        {
+          "task_id": "TASK-W3-NEW-LAST",
+          "title": "晚来真第二批·末班验证回放（W3-NEW-SECOND）",
+          "kind": "NEW_LATE",
+          "category_id": "CAT-EVT-SOURCE",
+          "case_id": "W3-NEW-SECOND",
+          "cost_slots": 3,
+          "segment_id": "SEG-LAST",
+          "segment_label": "末班验证场（晚来新批只赶得上这里）",
+          "scheduled_clock": "14:50:00",
+          "segment_start_clock": "14:45:00",
+          "segment_end_clock": "15:00:00"
+        },
+        {
+          "task_id": "TASK-STRESS",
+          "title": "真实样本压力回放（六案件基线两遍＋每案 3 遍重压）",
+          "kind": "STRESS",
+          "category_id": "CAT-EVT-STRESS",
+          "case_id": null,
+          "cost_slots": 3,
+          "segment_id": "SEG-LAST",
+          "segment_label": "末班验证场（晚来新批只赶得上这里）",
+          "scheduled_clock": "14:56:00",
+          "segment_start_clock": "14:45:00",
+          "segment_end_clock": "15:00:00"
+        },
+        {
+          "task_id": "TASK-W3-OLD-SHORT",
+          "title": "共用批最短回放：先锁定两名同批的履约事实（W3-OLD-SHARED）",
+          "kind": "SHARED_SHORT",
+          "category_id": "CAT-EVT-SOURCE",
+          "case_id": "W3-OLD-SHARED",
+          "cost_slots": 2,
+          "segment_id": "SEG-M2",
+          "segment_label": "上午沉重场段二（甲承诺尾段＋共用批最短回放）",
+          "scheduled_clock": "10:00:00",
+          "segment_start_clock": "10:00:00",
+          "segment_end_clock": "11:30:00"
+        },
+        {
+          "task_id": "TASK-W1-SPLIT",
+          "title": "窗口一分场成交溯源回放（W1-SPLIT）",
+          "kind": "SAMPLE_REPLAY",
+          "category_id": "CAT-EVT-SPLIT",
+          "case_id": "W1-SPLIT",
+          "cost_slots": 2,
+          "segment_id": "SEG-LUNCH",
+          "segment_label": "午间缓冲场",
+          "scheduled_clock": "11:35:00",
+          "segment_start_clock": "11:30:00",
+          "segment_end_clock": "13:00:00"
+        },
+        {
+          "task_id": "TASK-W2-QUEUE",
+          "title": "窗口二扰动与顺位回放（W2-DISRUPT）",
+          "kind": "SAMPLE_REPLAY",
+          "category_id": "CAT-EVT-DISRUPT",
+          "case_id": "W2-DISRUPT",
+          "cost_slots": 2,
+          "segment_id": "SEG-A2",
+          "segment_label": "午后沉重场段二（乙承诺尾段＋扰动回放）",
+          "scheduled_clock": "14:05:00",
+          "segment_start_clock": "14:00:00",
+          "segment_end_clock": "14:45:00"
+        }
+      ]
+    },
+    "route_a_evaluation": {
+      "route_id": "ROUTE-A-FULL-BOTH-MERGE-NAIVE",
+      "feasible": false,
+      "violations": [
+        "任务 TASK-BEN-A-FULL（路线A：先排受益方甲各自完整运行（重排 HEAVY-A），需 6 槽）无可行场段；候选场段 ['SEG-M1', 'SEG-M2']，当前占用 {'SEG-M1': 4, 'SEG-M2': 2}",
+        "任务 TASK-BEN-B-FULL（路线A：先排受益方乙各自完整运行（重排 HEAVY-B），需 6 槽）无可行场段；候选场段 ['SEG-A1', 'SEG-A2']，当前占用 {'SEG-A1': 4, 'SEG-A2': 2}",
+        "当天算力需求超限：固定 12 槽 + 申报任务 24 槽 = 36 > 阈值 24"
+      ],
+      "total_slots": 24,
+      "merge_afterward_retained_at_zero_slots": true
+    },
+    "late_work_decision": {
+      "question": "晚来的新批只赶得上末班；能不能用共源结果完成晚场工作？",
+      "old_only_arm": {
+        "can_use_common_source_results": true,
+        "basis": "W3-OLD 臂晚场前的后续成交（NAME-BETA @10:20）已是按已发生分场记录完成并通过审计的履约样本，全链回到共用批 OLD；晚场抽查与合并可直接使用这些共源结果，无需重跑第二来源。",
+        "boundary": "只能完成『同一共用批』的晚场抽样；不得据此声称存在第二个独立批次。",
+        "supported_sample_ids": [
+          "SMP-W3-OLD-SHARED-F-0001",
+          "SMP-W3-OLD-SHARED-F-0002"
+        ]
+      },
+      "true_second_batch_arm": {
+        "can_use_common_source_results": false,
+        "basis": "W3-NEW 臂的新批 B-AUD-600103-NEW 14:50 才确认、14:55 末班才成交；OLD 批样本不能替代新批的履约证据，必须使用预留的 SEG-LAST 槽实际回放。",
+        "last_slot_task": "TASK-W3-NEW-LAST",
+        "produced_sample_ids": [
+          "SMP-W3-NEW-SECOND-F-0002",
+          "SMP-W3-NEW-SECOND-F-0003"
+        ]
+      },
+      "final_verdict": "按臂分别闭环：共源旧批的晚场工作可以用共源履约结果完成（同时登记『两名=两独立源』未达异常 ANM-001）；真正新增批的晚场工作不能借共源结果顶替，已由路线 B 的末班任务真实跑出独立批成交。"
+    },
+    "retained_review_materials": {
+      "purpose": "保留下来供另一组（RG-REVIEW）复核的来源材料",
+      "samples_dir": "output/audit/samples/",
+      "samples_index": "output/audit/samples_index.json",
+      "full_package": "output/audit/audit_result.json",
+      "source_event_scripts_dir": "output/audit/source_materials/",
+      "source_manifest": "output/audit/source_materials/manifest.json",
+      "decision_memo": "output/audit/decision_route.md",
+      "retrieval_entry": "python3 run_audit.py sample --id <SAMPLE_ID>",
+      "independent_replay_entry": "python3 run_audit.py replay --case W3-OLD-SHARED",
+      "handoff_note": "RG-REVIEW 可凭 manifest 中每个案件事件脚本的 sha256 与回放命令，从同一事件源独立重放并比对 audit_result.json 中的摘要。"
+    },
+    "coverage_claim_after_brand_verified": {
+      "brand": "600103.SH",
+      "verified_fact": "牌号 600103.SH 在 W3-OLD 臂经履约链核验：NAME-ALPHA(L-AUD-A) 与 NAME-BETA(L-AUD-B) 两个名字/别名同属出借方 L-AUD-SRC 的同一批次 B-AUD-600103-OLD；两把锁 LK-AW3-A（归属 RG-BEN-A，3 手）与 LK-AW3-B（归属 RG-BEN-B，2 手）各自有独立客户归属与成交。",
+      "naive_claim_groups_or_sources": 2,
+      "claimable_fulfillment_groups": 2,
+      "fulfillment_groups": [
+        {
+          "group_id": "RG-BEN-A",
+          "filled_lots": 3,
+          "lock_ids": [
+            "LK-AW3-A"
+          ],
+          "batch_id": "B-AUD-600103-OLD",
+          "fulfillment_sample_ids": [
+            "SMP-W3-OLD-SHARED-F-0001"
+          ],
+          "each_group_has_own_lock_and_client": true
+        },
+        {
+          "group_id": "RG-BEN-B",
+          "filled_lots": 2,
+          "lock_ids": [
+            "LK-AW3-B"
+          ],
+          "batch_id": "B-AUD-600103-OLD",
+          "fulfillment_sample_ids": [
+            "SMP-W3-OLD-SHARED-F-0002"
+          ],
+          "each_group_has_own_lock_and_client": true
+        }
+      ],
+      "claimable_independent_source_batches": 1,
+      "verified_batch_ids": [
+        "B-AUD-600103-OLD"
+      ],
+      "answer": "某一牌号（600103.SH）一旦按履约样本核为同一共用批：①按『各组自己的履约样本』口径，可声称覆盖 **2 个受益组**（甲 RG-BEN-A、乙 RG-BEN-B 各有独立锁段与真实成交，客户归属不混）；②按『券源独立性/批次覆盖发布』口径，只能声称 **1 个共用批** 的来源覆盖，第二个网名不增加独立来源组数。压力抽查必须跟着 Fill 履约样本走，而不是跟着网名走。"
+    },
+    "capacity_verdict": {
+      "statement": "两家受益方的合法沉重场段承诺是固定事实：只降低当天可用重放槽，不进入覆盖计数，也不改变批次覆盖结论。",
+      "threshold_slots": 24,
+      "fixed_occupied_slots": 12,
+      "free_replay_slots": 12,
+      "fixed_facts_reduce_slots": true,
+      "fixed_facts_change_coverage": false
+    }
+  },
+  "checks": {
+    "all_case_replays_clean": true,
+    "stress_replay_all_passed": true,
+    "coverage_targets_all_met": true,
+    "complete_group_admitted_and_schedule_qualified": true,
+    "incomplete_group_admission_denied": true,
+    "route_b_feasible": true,
+    "route_a_naive_infeasible": true,
+    "w3_old_two_names_resolve_to_one_batch": true,
+    "w3_old_later_beta_fill_traces_old_batch": true,
+    "w3_new_late_beta_fill_traces_true_second_batch": true,
+    "effective_coverage_narrowed": true,
+    "fixed_facts_only_reduce_slots": true,
+    "unmet_anomaly_registered": true,
+    "effective_old_release_queryable": true,
+    "name_independence_claim_rejected": true,
+    "coverage_claim_two_groups_one_batch": true
+  },
+  "qualified": true
+}

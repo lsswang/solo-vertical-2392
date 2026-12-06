@@ -1,0 +1,233 @@
+{
+  "case_id": "W3-OLD-SHARED",
+  "window_id": "W3",
+  "arm": "old-only",
+  "title": "窗口三·共源网名旧批臂（两名同批，后续成交只来自旧批）",
+  "policy": "segmented",
+  "source_names": {
+    "L-AUD-A": "NAME-ALPHA",
+    "L-AUD-B": "NAME-BETA"
+  },
+  "replay_command": "python3 run_audit.py replay --case W3-OLD-SHARED",
+  "events": [
+    {
+      "ts": 33900,
+      "type": "REGISTER_TARGET",
+      "eid": "AW3-TA",
+      "payload": {
+        "target_id": "T-AW3-A",
+        "client_id": "RG-BEN-A",
+        "symbol": "600103.SH",
+        "desired_lots": 3,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "IOC",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 1,
+        "name": "受益方甲：牌号 600103 目标 3 手（采样名 NAME-ALPHA）"
+      }
+    },
+    {
+      "ts": 33960,
+      "type": "REGISTER_TARGET",
+      "eid": "AW3-TB",
+      "payload": {
+        "target_id": "T-AW3-B",
+        "client_id": "RG-BEN-B",
+        "symbol": "600103.SH",
+        "desired_lots": 2,
+        "limit_cents": 1000,
+        "freeze_at": 34200,
+        "tif": "DAY",
+        "venues": [
+          "V1",
+          "V2"
+        ],
+        "priority": 2,
+        "name": "受益方乙：牌号 600103 目标 2 手（采样名 NAME-BETA）"
+      }
+    },
+    {
+      "ts": 34500,
+      "type": "QUOTE",
+      "eid": "AW3-QA",
+      "payload": {
+        "commitment_id": "C-AW3-ALPHA",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-A",
+        "batch_id": "B-AUD-600103-OLD",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-A",
+        "ref_lots": 3,
+        "valid_until": 54000,
+        "note": "网名 NAME-ALPHA（北岸仿真窗）报价，批次 OLD"
+      }
+    },
+    {
+      "ts": 34560,
+      "type": "QUOTE",
+      "eid": "AW3-QB",
+      "payload": {
+        "commitment_id": "C-AW3-BETA",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-B",
+        "batch_id": "B-AUD-600103-OLD",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-B",
+        "ref_lots": 2,
+        "valid_until": 54000,
+        "note": "网名 NAME-BETA（南岸仿真窗）报价——与 ALPHA 同一出借方同一旧批"
+      }
+    },
+    {
+      "ts": 34680,
+      "type": "BID_ADD",
+      "eid": "AW3-EARLY",
+      "payload": {
+        "bid_id": "B-AW3-EARLY",
+        "venue": "V1",
+        "symbol": "600103.SH",
+        "price_cents": 1005,
+        "lots": 3,
+        "cancel_at": 35040,
+        "note": "价优易成交买盘先到却很快撤"
+      }
+    },
+    {
+      "ts": 34920,
+      "type": "CONFIRM",
+      "eid": "AW3-CA",
+      "payload": {
+        "lock_id": "LK-AW3-A",
+        "commitment_id": "C-AW3-ALPHA",
+        "confirm_id": "CF-AW3-A",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-A",
+        "batch_id": "B-AUD-600103-OLD",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-A",
+        "lots": 3,
+        "valid_until": 54000,
+        "dispatch": false,
+        "note": "ALPHA 名下正式锁 3 手（旧批第一批确认）"
+      }
+    },
+    {
+      "ts": 35040,
+      "type": "BID_CANCEL",
+      "eid": "AW3-CANEARLY",
+      "payload": {
+        "bid_id": "B-AW3-EARLY",
+        "note": "早买盘在首段发单前撤掉"
+      }
+    },
+    {
+      "ts": 35100,
+      "type": "RUN_TARGET",
+      "eid": "AW3-A-R1",
+      "payload": {
+        "target_id": "T-AW3-A",
+        "run_id": "AW3-A-R1",
+        "note": "场1 首段：两场无合格买盘，IOC 3 手零成交撤单并释放 LK-AW3-A"
+      }
+    },
+    {
+      "ts": 35160,
+      "type": "BID_ADD",
+      "eid": "AW3-V2S1",
+      "payload": {
+        "bid_id": "B-AW3-V2-S1",
+        "venue": "V2",
+        "symbol": "600103.SH",
+        "price_cents": 1000,
+        "lots": 3
+      }
+    },
+    {
+      "ts": 35280,
+      "type": "CONFIRM",
+      "eid": "AW3-CB",
+      "payload": {
+        "lock_id": "LK-AW3-B",
+        "commitment_id": "C-AW3-BETA",
+        "confirm_id": "CF-AW3-B",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-B",
+        "batch_id": "B-AUD-600103-OLD",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-B",
+        "lots": 2,
+        "valid_until": 54000,
+        "dispatch": false,
+        "note": "BETA 网名正式锁 2 手——确认仍写入同一旧批（批次 3→5），并非第二批"
+      }
+    },
+    {
+      "ts": 35400,
+      "type": "RUN_TARGET",
+      "eid": "AW3-A-R2",
+      "payload": {
+        "target_id": "T-AW3-A",
+        "run_id": "AW3-A-R2",
+        "note": "场1 复办：复用 09:45 释放的 LK-AW3-A，V2 成交 3 手（ALPHA/旧批）"
+      }
+    },
+    {
+      "ts": 35700,
+      "type": "RUN_TARGET",
+      "eid": "AW3-B-R1",
+      "payload": {
+        "target_id": "T-AW3-B",
+        "run_id": "AW3-B-R1",
+        "note": "场2：V2 买盘已被甲用尽，B 的 DAY 2 手路由 V1 无买盘，挂单保留顺位"
+      }
+    },
+    {
+      "ts": 37200,
+      "type": "BID_ADD",
+      "eid": "AW3-V1S2",
+      "payload": {
+        "bid_id": "B-AW3-V1-S2",
+        "venue": "V1",
+        "symbol": "600103.SH",
+        "price_cents": 1000,
+        "lots": 2,
+        "note": "V1 新到 2 手买盘，对 B 的排队 DAY 单补撮合"
+      }
+    },
+    {
+      "ts": 53400,
+      "type": "QUOTE",
+      "eid": "AW3-LATECLAIM",
+      "payload": {
+        "commitment_id": "C-AW3-CLAIMNEW",
+        "lender_id": "L-AUD-SRC",
+        "alias_id": "L-AUD-B",
+        "batch_id": "B-AUD-600103-NEW-CLAIM",
+        "symbol": "600103.SH",
+        "client_id": "RG-BEN-B",
+        "ref_lots": 2,
+        "valid_until": 54000,
+        "note": "末班前后出现「新批」说法：仅报价、无确认锁、无成交，不能作为第二批证据"
+      }
+    },
+    {
+      "ts": 53700,
+      "type": "RUN_WAITING",
+      "eid": "AW3-LATESCAN",
+      "payload": {
+        "label": "AW3-LATE-SCAN",
+        "note": "末班扫描：两家目标均已达成，复办只产生 TARGET_DONE 顺位记录"
+      }
+    },
+    {
+      "ts": 54000,
+      "type": "CLOSE",
+      "eid": "AW3-END",
+      "payload": {}
+    }
+  ]
+}

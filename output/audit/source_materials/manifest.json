@@ -1,0 +1,51 @@
+{
+  "generated_by": "lending_desk audit source-materials manifest",
+  "purpose": "供 RG-REVIEW 等另一组从同一事件源独立重放复核",
+  "cases": [
+    {
+      "case_id": "W1-SPLIT",
+      "file": "source_materials/W1-SPLIT_events.json",
+      "sha256": "ae6fce5f96fa6abd483a147dfcec33b906f65637570bfd631e1df23437f01cf8",
+      "event_steps": 7,
+      "replay_command": "python3 run_audit.py replay --case W1-SPLIT"
+    },
+    {
+      "case_id": "W2-DISRUPT",
+      "file": "source_materials/W2-DISRUPT_events.json",
+      "sha256": "66ecdca4d9eaa611aa9887ccd6df9b58524ea1bdae98fdaa8bfc12398a07b11f",
+      "event_steps": 16,
+      "replay_command": "python3 run_audit.py replay --case W2-DISRUPT"
+    },
+    {
+      "case_id": "W3-OLD-SHARED",
+      "file": "source_materials/W3-OLD-SHARED_events.json",
+      "sha256": "321eb514bb996b53b065894daf2f7a50d8c76a3e5c2ba7f4506b13a5193a0314",
+      "event_steps": 16,
+      "replay_command": "python3 run_audit.py replay --case W3-OLD-SHARED"
+    },
+    {
+      "case_id": "W3-NEW-SECOND",
+      "file": "source_materials/W3-NEW-SECOND_events.json",
+      "sha256": "be466458c62dc735ddfc4bef1066be20c824cff28b05c4c8f996b447af138500",
+      "event_steps": 17,
+      "replay_command": "python3 run_audit.py replay --case W3-NEW-SECOND"
+    },
+    {
+      "case_id": "HEAVY-A",
+      "file": "source_materials/HEAVY-A_events.json",
+      "sha256": "652758e4f3d558a503ade759eeaa68612b439a913dd5b136c02d1bc4eb8de627",
+      "event_steps": 12,
+      "replay_command": "python3 run_audit.py replay --case HEAVY-A"
+    },
+    {
+      "case_id": "HEAVY-B",
+      "file": "source_materials/HEAVY-B_events.json",
+      "sha256": "baadcef3f779c02a0b49aef285891d114263b32c92e62b2f4e4329a5e896527e",
+      "event_steps": 12,
+      "replay_command": "python3 run_audit.py replay --case HEAVY-B"
+    }
+  ],
+  "samples_index_sha256": "6ab5e6043bb8788749b225dc5fb52d9dd7cb69a0bf50b5b694cdfe0f31b8b31d",
+  "audit_result_sha256": "65b8267385ac5816418ca622d2458c9f6587c595965a39bbf3a0b0f56bf8fed5",
+  "verify_hint": "运行 manifest 中 replay_command，并比对 audit_result.json 各案件 digest 与 checks。"
+}
